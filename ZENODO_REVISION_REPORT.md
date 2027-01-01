@@ -1,3 +1,14 @@
+# Fourth-revision status notice — January 2027
+
+This file preserves the September 2026 report below as a historical record. Its blanket assurances about unchanged mathematics and correct equations were superseded by the independent fourth-revision audit, which found the amplitude transcription, zero-net equality, unboundedness, higher-order monotonicity and other errors.
+
+The current repository manuscript is **Two Blind Observables on a Signed Gauge Decomposition: Sharp Cancellation Bounds for the Turok–Boyle Observation Map**, January 2027, fourth revision. Its report is [docs/FOURTH_REVISION_AUDIT.md](docs/FOURTH_REVISION_AUDIT.md), and current changes are in [paper/REVISION_CHANGELOG.md](paper/REVISION_CHANGELOG.md).
+
+No new Zenodo version, DOI or release has been published. The historical DOI-bearing artifacts and deposition metadata remain unchanged. The title-metadata warning below describes the earlier audit, not a new live verification. If a future deposition is authorized, use the final title and archive the source, bibliography, figures and converged PDF together; identify the substantial corrections explicitly. This revision is suitable as a corrected technical note with modest application-level contribution, not a breakthrough or validated cosmological prediction.
+
+---
+# Historical September report (unaltered below)
+
 # Zenodo Revision Report
 
 Prepared on branch `revise-zenodo-signed-context-2026-09`. Nothing in this report has been

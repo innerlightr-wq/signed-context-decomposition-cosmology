@@ -1,959 +1,718 @@
 \documentclass[11pt]{article}
-
 \usepackage[a4paper,margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\usepackage{natbib}
-\usepackage{booktabs}
-\usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage{tikz}
-
+\usepackage{natbib,booktabs,graphicx,xcolor}
+\hypersetup{pdftitle={Two Blind Observables on a Signed Gauge Decomposition: Sharp Cancellation Bounds for the Turok-Boyle Observation Map},pdfauthor={Elias De Jesus}}
+\emergencystretch=2em
+\setcounter{tocdepth}{1}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
-\newtheorem{observation}[theorem]{Observation}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{caution}[theorem]{Caution}
-
 \newcommand{\net}{c_{\mathrm{net}}}
 \newcommand{\gross}{c_{\mathrm{gross}}}
 \newcommand{\kcancel}{\kappa_{\mathrm{cancel}}}
 \newcommand{\cond}{\mathrm{cond}}
-\newcommand{\Fp}[1]{\mathbb{F}_{#1}}
-
 \title{Two Blind Observables on a Signed Gauge Decomposition:\\
-An Invariance-Audited Diagnostic Reading of the\\
-Turok--Boyle Primordial Spectrum}
-\author{Elias De Jes\'us\\ \small Independent Researcher\\ \small ORCID: \href{https://orcid.org/0009-0007-0190-9143}{0009-0007-0190-9143}\\ \small \texttt{dejesuselias10@gmail.com}}
-\date{September 2026 --- Technical Note (third revision)}
-
+Sharp Cancellation Bounds for the\\
+Turok--Boyle Observation Map}
+\author{Elias De Jes\'us\\ \small Independent Researcher\\
+\small ORCID: \href{https://orcid.org/0009-0007-0190-9143}{0009-0007-0190-9143}\\
+\small \texttt{dejesuselias10@gmail.com}}
+\date{January 2027 --- Technical Note (fourth revision)}
 \begin{document}
 \maketitle
-
 \begin{abstract}
-Turok and Boyle compute the amplitude and spectral tilt of the primordial scalar perturbations
-from the high-temperature trace-anomaly coefficient of the Standard Model,
-$c_\beta = \tfrac{125}{108}\alpha_Y^2 - \tfrac{95}{72}\alpha_2^2 - \tfrac{49}{6}\alpha_3^2$
-\citep{TurokBoyle2023}, a coefficient they in turn quote from \citet{ArnoldZhai1995}, evaluated at
-Planck-scale couplings taken from \citet{Buttazzo2013}. This note records a diagnostic reading of
-that object, and states plainly what is classical mathematics, what is imported physics, and what
-is newly applied here. The physical question is: what do the two observables Turok and Boyle
-extract actually reveal about the six-term signed sum that produces $c_\beta$, and what do they
-necessarily conceal? The amplitude, proportional to $c_\beta^2$, reads only the magnitude of the
-net signed sum across gauge channels and is blind both to that sum's internal decomposition and to
-its sign. Under the heuristic assumptions Turok and Boyle use to connect spatial wavelength to
-renormalization-group running, the tilt reads the dominant $SU(3)$ running combination $b_3\alpha_3$
-alone. Neither observable resolves the channel decomposition. We quantify what is unresolved using
-the classical signed-$L^1$ descriptors $\net = \sum_i c_i$ (total signed mass), $\gross = \sum_i
-|c_i|$ (total variation mass), and the cancellation index $\kcancel = 1 - |\net|/\gross$. The
-mathematics here is not new: reading $c$ as a discrete signed measure, $\net$ and $\gross$ are
-exactly the Jordan-decomposition total signed and total variation masses \citep{Bogachev2007}, and
-$\gross/|\net|$ is exactly the classical \emph{condition number of a sum} that governs
-floating-point summation error \citep{Higham1993}, so $\kcancel = 1 - 1/\cond$ is a bounded,
-invertible reparameterization of that textbook quantity, not a new invariant. What is applied here,
-apparently for the first time to this coefficient, is a systematic identifiability audit built on
-that classical vocabulary: we prove that only the net is fixed once the theory, truncation, and
-scale are fixed, while $\gross$ and $\kcancel$ are functions of the sign-partition alone, satisfying
-$\kcancel = 2\min(P,N)/(P+N)$ for the positive and negative masses $P,N$, monotonically
-non-decreasing under any refinement crossing the sign boundary, and admitting no
-decomposition-free value. Applied to Turok and Boyle's own coefficients, the gauge-factor
-decomposition gives $\kcancel \approx 0.20$; refining each channel into its gauge-boson and matter
-parts --- a split Turok and Boyle display for $SU(3)$ and which we show holds uniformly --- leaves
-the net unchanged but raises $\kcancel$ to $0.64$; evaluating the same expression at the
-electroweak scale gives $\kcancel \approx 0.002$. So $\kcancel \approx 0.20$ is a descriptor of one
-stated decomposition at one stated scale and truncation, not a property of the Standard Model. We
-also distinguish, throughout, between algebraic constructions used only to witness
-non-identifiability (an arbitrary two-component split, a global sign flip) and the one
-physically motivated refinement available here (gauge boson versus matter, at fixed order and
-scale); the former are not alternative physically realizable decompositions of $c_\beta$. No claim
-is made about the validity of the Turok--Boyle construction, which remains contested in the
-refereed literature \citep{ClineHell2026}.
+Incomplete observables can constrain internal structure without identifying it.
+We study this distinction for an algebraic observation map adopted from the
+amplitude and strong-channel tilt prescriptions of Turok and Boyle.
+First, the Arnold--Zhai thermal free energy gives the uniform leading coefficient
+$c_a=-d_A(2C_A+5S_F)(11C_A-4S_F)\alpha_a^2/432$ for a massless gauge-plus-fermion
+sector. This is established thermal perturbation theory, not a new physical result.
+For the stated particle content, put $x=125\alpha_Y^2/108$, $y=95\alpha_2^2/72$,
+$z=49\alpha_3^2/6$, and $m=|x-y-z|$. The adopted observations fix $m$ and $z$,
+while a beta-coefficient refinement has gross magnitude
+$G_2=x+17y/5+15z/7$. We determine its entire observation fibre and the sharp
+range of $1-m/G_2$, including both sign branches and all degenerate cases.
+At the quoted nominal couplings the sharp lower bound is $0.5475077430$,
+below the actual value $0.6365427546$; for strictly positive couplings it is
+an infimum, not a minimum. The minimizing sign switches at $z/m=6/11$.
+The calculation is an elementary partial-identification result for a specified
+map, not an empirical cosmological constraint: unrestricted fibre points can
+invalidate the strong-channel approximation, and boundary extremizers are not
+physical Standard Model states. We also correct the amplitude normalization,
+zero-net refinement statements, and claims about higher-order monotonicity.
+Signed total variation and summation conditioning supply the classical
+mathematical framework. Exact rational code accompanies the proofs.
 \end{abstract}
-
 \tableofcontents
 
-\section{Purpose, scope, and non-claims}
+\section{Research question and scope}
 \label{sec:purpose}
+Turok and Boyle propose a mechanism for primordial perturbations using
+fluctuations of dimension-zero fields \citep{TurokBoyle2023}. Their amplitude
+uses a signed thermal coefficient, and their heuristic tilt prescription
+selects its strong-channel running. What do these two quantities determine
+about the underlying signed decomposition? Non-identification does not imply
+absence of sharp bounds. This note computes the bounds for the specified map.
 
-Turok and Boyle propose that quantum zero-point fluctuations of dimension-zero fields seed the
-primordial scalar perturbations, and compute both the amplitude and the spectral tilt in terms of
-Standard Model couplings \citep{TurokBoyle2023}. Their amplitude is set by the high-temperature
-trace-anomaly coefficient $c_\beta$ over an effective relativistic degree-of-freedom count; their
-tilt is set by the running of the dominant gauge coupling at the Planck scale.
+The descriptors used here are classical: signed mass, total variation, and
+an invertible bounded transformation of the condition number of summation
+\citep{Bogachev2007,Higham1993}. Optimizing over all parameters consistent with
+observations is the established logic of partial identification
+\citep{Manski2003}. The contribution is an explicit worked application, with
+its approximation domain audited. No new thermal identity, general
+optimization method, cosmological mechanism, or priority is claimed.
 
-This note reads that result through a signed-decomposition and cancellation-index vocabulary
-developed in a companion series on a different, purely mathematical partition construction
-\citep{DeJesusThalesAtlas2026,DeJesusContextResolver2026,DeJesusPartitionFlows2026,DeJesusCompactness2026},
-used strictly as coordinates. The aim is organizational: to say precisely which structures the
-Turok--Boyle observables instantiate, and precisely where the analogy stops.
+\paragraph{Historical provenance.}
+The vocabulary arose in the author's mathematical partition notes
+\citep{DeJesusThalesAtlas2026,DeJesusContextResolver2026,DeJesusPartitionFlows2026,DeJesusCompactness2026};
+no physical equivalence with those constructions is asserted. The first
+version \citep{DeJesusFirstVersion2026} overstated complementarity and
+misdescribed the weak/strong sign pattern. Both corrections are retained:
+the two channels are negative, and the two readings select nested constituent factors rather than
+complementary partition coordinates; this is not functional dependence of
+the two observables. The September 2026 third revision
+introduced the condition-number and provenance audit. This fourth revision
+replaces its unresolved prefactor caution by a thermal derivation, proves
+sharp fibre bounds, and corrects mathematical and numerical errors. Earlier
+Zenodo records are historical versions, not deposits of this revision.
 
-\paragraph{Non-claims.} This note does not validate, extend, derive, or critique the Turok--Boyle
-construction. It does not claim that the signed-decomposition framework explains the primordial
-spectrum. It asserts no physical mechanism beyond what the cited authors state, and proposes no new
-cosmology. All physical inputs are theirs. It does not present $\kcancel$ as a new mathematical
-invariant: Section~\ref{sec:descriptors} identifies it exactly with a classical quantity from
-numerical linear algebra.
+\paragraph{Non-claims.}
+We check imported normalizations and derive conditional consequences; we do
+not validate the underlying cosmology. In particular, \citet{ClineHell2026}
+challenge the dimension-zero-field mechanism. The algebra below neither
+settles that dispute nor depends on its resolution. A signed decomposition
+is not a probability simplex: Fisher-geometric results requiring nonnegative
+components do not apply merely by replacing each component by its absolute value.
 
-\paragraph{Relation to the first version.} An earlier version of this note \citep{DeJesusFirstVersion2026}
-reported a cancellation index $\kcancel \approx 0.20$ for the gauge sector and described it as
-characterizing that sector. That framing was too strong, and one sentence in it was simply wrong.
-The present version retains the descriptors but subordinates them to an invariance audit
-(Section~\ref{sec:audit}), works out an explicit alternative decomposition
-(Section~\ref{sec:level2}), and corrects the sign description (Caution~\ref{caut:sign-correction}).
-This third revision does not change any equation, theorem, or numerical value relative to the second;
-it corrects the sourcing of the physical inputs, adds the condition-number identification of
-$\kcancel$, labels every algebraic construction as a witness rather than a physical state, notes
-the contested status of the Turok--Boyle mechanism in the refereed literature, and updates the
-reproducibility appendix to the repository's current, consolidated implementation.
-
-\section{The Turok--Boyle inputs, and their stated epistemic status}
+\section{Imported physical assumptions}
 \label{sec:inputs}
-
-We quote only what is needed, and record how the authors themselves label each item and, where the
-provenance chain runs further back than their own paper, where it actually originates.
-
-\paragraph{(TB1) The coefficient.} The leading perturbative contribution to the high-temperature
-trace $T_\beta \equiv \langle T^\lambda_\lambda\rangle_\beta$ of the Standard Model is, in Turok and
-Boyle's Eq.~(4) \citep{TurokBoyle2023},
+The versions checked are Arnold--Zhai \citep{ArnoldZhai1995},
+hep-ph/9410360v1, Eq.~(5.1), printed
+p.~14, and Turok--Boyle, 2302.00344v1, Eqs.~(4), (13), (15), (16), printed
+pp.~2, 4. Equation images were inspected as well as extracted text.
+We use the latter paper's trace convention, $T_\beta=3p-\rho$, and
+$\alpha_a=g_a^2/(4\pi)$. Its leading gauge-plus-fermion coefficient is
 \begin{equation}
-T_\beta^{\mathrm{SM}} = \left(\frac{125}{108}\alpha_Y^2 - \frac{95}{72}\alpha_2^2 -
-\frac{49}{6}\alpha_3^2\right) T^4 \equiv c_\beta T^4, \qquad \alpha_i \equiv \frac{g_i^2}{4\pi}.
-\label{eq:cbeta}
+ T_\beta=c_\beta T^4,\qquad
+ c_\beta=\frac{125}{108}\alpha_Y^2-\frac{95}{72}\alpha_2^2
+                  -\frac{49}{6}\alpha_3^2.
+ \label{eq:cbeta}
 \end{equation}
-Turok and Boyle state that this is their Eq.~(4), quoted from \citet{ArnoldZhai1995}, Eq.~(5.1) ---
-the three-loop free energy of high-temperature QED and QCD with fermions. That is the coefficient's
-true primary source, and \citet{ArnoldZhai1995} is cited directly here for the first time in this
-note's history; the general SM group formula, applying \citeauthor{ArnoldZhai1995}'s per-factor
-expression to each simple factor of the gauge group, is Turok and Boyle's own step. The full
-Standard Model high-temperature pressure, including terms beyond gauge-plus-fermion, was computed
-separately by \citet{GyntherVepsalainen2006}. Under Turok and Boyle's emergent-Higgs hypothesis no
-scalar channels appear in \eqref{eq:cbeta}; Remark~\ref{rem:higgs-doublet} records exactly what that
-omission costs relative to the textbook one-loop Standard Model beta functions.
+Fundamental scalar contributions are omitted under the source's
+emergent-Higgs premise; this is not the complete high-temperature Standard
+Model expression. For the latter see \citet{GyntherVepsalainen2006}.
 
-\paragraph{(TB2) The couplings.} At the Planck scale, $\alpha_Y = 0.0181$, $\alpha_2 = 0.0203$,
-$\alpha_3 = 0.0189$, giving $c_\beta = -0.0031$, with the $SU(3)$ contribution comprising $95\%$ of
-the total \citep{TurokBoyle2023}. These couplings are not computed by Turok and Boyle themselves:
-they are taken from \citet{Buttazzo2013}, via that paper's own Ref.~[37], and are cited to
-\citet{Buttazzo2013} directly for the first time in this note's history.
+The nominal inputs are $(\alpha_Y,\alpha_2,\alpha_3)=(0.0181,0.0203,0.0189)$,
+as quoted by Turok--Boyle from \citet{Buttazzo2013}. In the latter's v4,
+Eq.~(61a--c), printed p.~16, the central values are
+$(g_1,g_2,g_3)=(0.6154,0.5055,0.4873)$ with $g_1=\sqrt{5/3}g_Y$;
+converting to $\alpha$ gives the quoted four-decimal values.
+These are borrowed ordinary-SM running inputs, not a matching calculation
+for an emergent-Higgs ultraviolet theory.
 
-\paragraph{(TB3) The amplitude.} With $N_0 = 36$ dimension-zero fields,
+For $N_0=36$ and the stated effective degree count, the amplitude is
 \begin{equation}
-\mathcal{P}_\mathcal{R} = \frac{3\cdot 253}{7(2\pi)^4}\left(\frac{c_\beta}{N_{\mathrm{eff}}}\right)^2,
-\qquad N_{\mathrm{eff}} = 106\tfrac{1}{4}.
-\label{eq:amplitude}
+ \mathcal P_{\mathcal R}=Kc_\beta^2,\qquad
+ K=\frac{3^2 5^3}{7(2\pi)^4N_{\mathrm{eff}}^2},\qquad
+ N_{\mathrm{eff}}=106\tfrac14.
+ \label{eq:amplitude}
 \end{equation}
-This is a derivation internal to Turok and Boyle's own framework, presented by them without
-hedging.
+For this degree count, $K=9/(10115\pi^4)$.
+The third revision mistranscribed the numerator as $3\cdot253=759$.
+The source has $3^2 5^3=1125$. Correction multiplies its amplitude by
+$375/253$, while a magnitude inferred from a fixed amplitude is multiplied
+by $\sqrt{253/375}$. The channel sums and cancellation indices computed
+from fixed couplings are unaffected. This is the unextrapolated source
+amplitude, not its subsequently extrapolated cosmological pivot amplitude.
 
-\paragraph{(TB4) The tilt.} Focusing on the dominant $SU(3)$ contribution and leaving the flavour
-number free, Turok and Boyle observe that the coefficient factorizes as
-$T_\beta^{SU(3)} = -(12+5n_f)(11-\tfrac23 n_f)\alpha_3^2 T^4/36$, with the second factor
-proportional to $\beta_{\alpha_3}/\alpha_3$ and the first accounted for by a thermal expectation
-$\langle F^2\rangle_T$, and conclude
+The strong-channel prescription is
 \begin{equation}
-n_s - 1 = \frac{d\ln \mathcal{P}_\mathcal{R}}{d\ln k} = \frac{2\beta_{\alpha_3}}{\alpha_3} \approx
--\frac{7\alpha_3}{\pi} = -0.042.
-\label{eq:tilt}
+ n_s-1=\frac{2\beta_{\alpha_3}}{\alpha_3}
+       =-\frac{7\alpha_3}{\pi}\simeq-0.042.
+ \label{eq:tilt}
 \end{equation}
-The authors explicitly label this a \emph{heuristic analysis} and caution that it rests on key
-theoretical assumptions they have yet to verify: specifically, that the running factor depends on
-the spatial wavelength at which the dimension-zero field couples to the plasma, and a further final
-assumption about extrapolation from the Planck scale. Section~\ref{sec:tiers} takes this at face
-value.
+Turok--Boyle explicitly qualify the spatial-wavelength running and subsequent
+extrapolation assumptions. In particular, the thermal factor is held at the
+background temperature while the running factor is assigned spatial
+wavelength dependence. Differentiating both powers of $\alpha_3$ in
+$c_3\propto\alpha_3^2$, then squaring for the amplitude, would instead yield
+$4\beta_{\alpha_3}/\alpha_3$; it does not derive their prescription.
 
-\paragraph{Contested status.} The Turok--Boyle proposal is a February 2023 arXiv preprint with, as
-of this revision, no located journal version. Its central ingredient --- dimension-zero scalar
-fields --- has since been examined in the refereed literature by \citet{ClineHell2026}, who
-identify pathologies in the mechanism this note's subject coefficient is meant to support. This
-note takes no position on that critique; the diagnostic below concerns what the two stated
-observables can resolve about a given decomposition, independently of whether the underlying
-mechanism survives scrutiny. A reader should know the proposal is contested, not merely unverified
-by its own authors.
-
-\section{The two-level structure of the coefficient}
+\section{Uniform thermal factorization}
 \label{sec:twolevel}
-
-Turok and Boyle display the plasma/$\beta$ factorization only for the $SU(3)$ channel. It holds
-for all three, and stating it in that generality is what makes the rest of this note coherent.
-
-\begin{proposition}[Uniform positive-factor/$\beta$-coefficient decomposition]
+\begin{proposition}[Leading gauge-plus-fermion coefficient]
 \label{prop:factorization}
-Write $b_a := \tfrac{11}{3}C_A^{(a)} - \tfrac43 S_F^{(a)}$ for the combination of group invariants
-using the data Turok and Boyle quote explicitly \citep{TurokBoyle2023} ($C_A = 0,2,3$ and $S_F =
-5,3,3$ for $U(1)_Y$, $SU(2)_L$, $SU(3)_c$). Then each term of \eqref{eq:cbeta} factorizes exactly
-as
+For a massless gauge sector with fermions, no scalar interactions, zero
+chemical potentials, and the trace convention above, set
 \begin{equation}
-c_a = -P_a \alpha_a^2 b_a, \qquad P_{U(1)} = \frac{25}{144}, \quad P_{SU(2)} = \frac{19}{48}, \quad
-P_{SU(3)} = \frac76,
-\label{eq:factorization}
+ b=\frac{11C_A-4S_F}{3},\quad
+ P=\frac{d_A(2C_A+5S_F)}{144},\quad
+ \beta_g=-\frac{bg^3}{16\pi^2}+O(g^5).
+ \label{eq:factorization}
 \end{equation}
-with $b_{U(1)} = -\tfrac{20}{3}$, $b_{SU(2)} = \tfrac{10}{3}$, $b_{SU(3)} = 7$. All three factors
-$P_a$ are strictly positive.
+The leading trace coefficient is $c=-Pb\alpha^2$, with corrections beginning
+at $O(g^5)$ in the generic thermal expansion. Here $S_F$ is the sum of
+Dirac Dynkin indices, or half the Weyl sum including spectator multiplicities.
+$P$ is nonnegative, strictly positive if $2C_A+5S_F>0$, and remains defined
+at $b=0$.
 \end{proposition}
-
 \begin{proof}
-Direct substitution. For $SU(3)$: $b = \tfrac{11}{3}\cdot 3 - \tfrac43\cdot 3 = 11-4 = 7$, and
-$-\tfrac76\cdot 7 = -\tfrac{49}{6}$, reproducing the third coefficient of \eqref{eq:cbeta} and
-agreeing with $-(12+5n_f)(11-\tfrac23 n_f)/36 = -49/6$ at $n_f=6$. For $SU(2)$:
-$b = \tfrac{22}{3}-4 = \tfrac{10}{3}$, and $-\tfrac{19}{48}\cdot\tfrac{10}{3} = -\tfrac{95}{72}$.
-For $U(1)_Y$: $C_A=0$ gives $b = -\tfrac{20}{3}$, and $-\tfrac{25}{144}\cdot(-\tfrac{20}{3}) =
-+\tfrac{125}{108}$.
+Write $f$ for the free-energy density. Since $p=-f$ and
+$\rho=f-Tdf/dT$, the chosen trace is
+$T_\beta=T^4 d(f/T^4)/d\log T$. Arnold--Zhai Eq.~(5.1) gives
+\[
+ \frac f{T^4}=f_0+A g^2+O(g^3),\qquad
+ A=\frac{d_A(2C_A+5S_F)}{288}.
+\]
+Taking the renormalization scale proportional to $T$ yields
+$T_\beta/T^4=2Ag\beta_g+O(g^5)=-2Ab\alpha^2+O(g^5)$.
+This gives \eqref{eq:factorization}, with every $\pi$ canceled by
+$g^4=16\pi^2\alpha^2$. The sign is opposite to the commonly used interaction
+measure $\rho-3p$.
+
+An alternative extraction holds the renormalized $g(\bar\mu)$ fixed and
+differentiates the explicit logarithms in the same source equation:
+\[
+ \left.\frac f{T^4}\right|_{\log}
+ =\frac{d_Ag^4}{2304\pi^2}
+   \frac{22C_A^2+47C_AS_F-20S_F^2}{3}
+    \log\frac{\bar\mu}{4\pi T}.
+\]
+The numerator polynomial equals $(2C_A+5S_F)(11C_A-4S_F)$; the temperature derivative
+therefore gives the same coefficient. There is no $S_{2F}$ logarithm to add.
+The agreement is required by renormalization-group consistency; these are
+two checks of one contribution, not independent physical effects to sum.
+The plasmon $g^3$ free-energy term contributes at $g^5$ to the running trace.
 \end{proof}
 
-\begin{remark}[$b_a$ is the Arnold--Zhai gauge-plus-fermion combination, not the textbook one-loop
-Standard Model beta function]
-\label{rem:higgs-doublet}
-Each $b_a$ above reproduces Turok and Boyle's own $(C_A, S_F)$ data exactly, and the values are not
-in question. They are \emph{not}, however, the textbook Standard Model one-loop gauge beta
-coefficients, which in Standard-Model hypercharge normalization are $b_{U(1)} = -\tfrac{41}{6}$ and
-$b_{SU(2)} = \tfrac{19}{6}$. Each differs from the value used here by exactly $\tfrac16$ --- the
-contribution of a fundamental Higgs doublet, absent from the Arnold--Zhai gauge-plus-fermion
-high-temperature expression \citep{ArnoldZhai1995} because it is a QED/QCD-type computation with no
-scalar sector. This omission is not an inconsistency: it is exactly what Turok and Boyle's own
-premise requires, since their construction needs the Higgs doublet to be \emph{emergent} rather
-than fundamental. No equation or numerical value in this note is affected; the point is only that a
-reader who checks $b_a$ against a textbook one-loop Standard Model beta function will find a
-mismatch, and should understand why.
-\end{remark}
+For the matter content of \eqref{eq:cbeta}, the invariants and coefficients are
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Factor &$d_A$&$C_A$&$S_F$&$P$&$b$&$c/\alpha^2$\\
+\midrule
+$U(1)_Y$&1&0&5&$25/144$&$-20/3$&$125/108$\\
+$SU(2)_L$&3&2&3&$19/48$&$10/3$&$-95/72$\\
+$SU(3)_c$&8&3&3&$7/6$&7&$-49/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With $Q=T_3+Y$, one generation contributes
+$6(1/6)^2+3(2/3)^2+3(1/3)^2+2(1/2)^2+1=10/3$ to the Weyl
+hypercharge sum. Three generations and the Weyl half give $S_F=5$.
+For each of $SU(2)$ and $SU(3)$ the Weyl index is 2 per generation,
+giving $S_F=3$. Spectator color and weak dimensions are included in these
+counts. The pure $U(1)$ gauge piece vanishes because $C_A=0$.
 
-\begin{caution}[Algebraic factorization versus physical interpretation]
+\begin{caution}[Conventions and physical scope]
 \label{caut:algebraic}
-For $SU(3)$, Turok and Boyle interpret the positive factor physically, through the thermal
-expectation $\langle F^2\rangle_T$ of the gluon field strength, and it is that interpretation which
-motivates calling it a plasma factor. For $U(1)_Y$ and $SU(2)_L$, Proposition~\ref{prop:factorization}
-establishes only the analogous algebraic factorization: $P_a$ is defined as the ratio $-c_a/(\alpha_a^2
-b_a)$, and its positivity is a computed fact, not a sourced physical identification. No claim is
-made here that $P_{U(1)}$ and $P_{SU(2)}$ are thermal expectation values, unless such an
-identification is supplied by the underlying thermal-field-theory calculation. We were unable to
-write the three values $25/144$, $19/48$, $7/6$ as a simple closed form in the group invariants
-$(d_A, C_A, S_F)$; this is not a proof that none exists, but it is a reason not to present the
-algebraic rearrangement as a uniform physical structure. Nothing below depends on the
-interpretation --- only on $P_a > 0$.
+The common expression for $P$ is a standard consequence of the thermal free
+energy, replacing the third revision's unresolved algebraic caution.
+It is not an accidental interpolation. This does not make every term of a
+subsequent split a separately measurable thermal quantity.
+For positive coupling and $P>0$, the sign is $-\operatorname{sign}b$.
+The two nonabelian signs here require the specified matter content;
+nonabelianity alone does not imply $b>0$. If $b=0$ the leading trace vanishes,
+not necessarily the trace at all orders. A free uncharged Abelian factor has $P=0$.
 \end{caution}
 
-\begin{corollary}[Where the signs come from]
-\label{cor:signs}
-Since $P_a > 0$ and $\alpha_a^2 > 0$, the sign of every channel is carried entirely by $-b_a$. The
-hypercharge channel is positive precisely because $C_A^{(U(1))} = 0$: an abelian factor has no
-gauge self-coupling, so its $\beta$-coefficient receives only the matter (screening) contribution.
-The two non-abelian channels are negative because antiscreening dominates. The mixed sign pattern
-of \eqref{eq:cbeta} is therefore not a numerical accident of the Planck-scale couplings; it is the
-abelian/non-abelian distinction.
-\end{corollary}
+\paragraph{Scalars and product groups.}
+A fundamental Higgs doublet shifts $b_Y$ and $b_2$ by $-1/6$, to
+$-41/6$ and $19/6$, while leaving $b_3=7$. It also changes thermal pressure
+and introduces additional interactions: changing $b$ alone is not a repair
+of the no-scalar formula. At $O(g^2)$ pressure and at one-loop gauge running,
+product-group factors are additive with the spectator multiplicities above.
+Mixed gauge pressure terms can occur at total order $g^4$, but their
+running trace begins at total order $g^6$ in this gauge-plus-fermion setting.
+Two-loop gauge running also produces mixed trace terms at that order.
+Gauge and Yukawa mixing, and later scalar-quartic dependence, require separate
+higher-order analysis \citep{MachacekVaughn1983,Mihaila2012}.
 
-Proposition~\ref{prop:factorization} exhibits $c_\beta$ as a two-level object. Level~1 is the
-partition into three gauge factors. Level~2 resolves each factor into a positive prefactor times a
-$\beta$-coefficient which is itself a difference, $\tfrac{11}{3}C_A - \tfrac43 S_F$, of an
-antiscreening and a screening piece. Both levels are mathematically legitimate; Section~\ref{sec:level2}
-shows they give different answers for $\kcancel$, and Section~\ref{sec:audit} explains why that had
-to happen.
+\paragraph{Hypercharge normalization.}
+Under $g_Y\mapsto\lambda g_Y$, $Y\mapsto Y/\lambda$, both $P_Y$ and $b_Y$
+scale by $\lambda^{-2}$, and $\alpha_Y\mapsto\lambda^2\alpha_Y$.
+Thus $P_Yb_Y\alpha_Y^2$ is invariant. The earlier explanation mentioning
+only the change in $b_Y$ missed one compensating factor. In GUT normalization
+$P_1=5/48$, $b_1=-4$, so $c_Y=(5/12)\alpha_1^2$ is unchanged.
 
-\section{Reading 1: what each observable actually reads}
+\section{The observation map}
 \label{sec:reading1}
+Define nonnegative variables
+\begin{equation}
+ x=\frac{125}{108}\alpha_Y^2,\quad y=\frac{95}{72}\alpha_2^2,\quad
+ z=\frac{49}{6}\alpha_3^2,\quad s=x-y-z,\quad m=|s|.
+ \label{eq:xyz}
+\end{equation}
+With all coefficients and $N_{\mathrm{eff}}$ fixed, the adopted map is
+\[
+ (x,y,z)\longmapsto\left(K(x-y-z)^2,
+             -\frac7\pi\sqrt{\frac{6z}{49}}\right).
+\]
+Hence amplitude fixes $m$, and a nonpositive tilt fixes
+$z=\pi^2(n_s-1)^2/6$. This is an exact statement about this algebraic map,
+conditional on adopting \eqref{eq:amplitude} and \eqref{eq:tilt}; it is not
+an exact all-channel cosmological inverse problem. At $m=0$ the second
+coordinate is only a formal continuation of the prescription: the logarithmic
+spectral tilt is not defined for a vanishing spectrum. Likewise the expression
+at zero strong coupling uses the continuous extension of the leading formula.
 
-\begin{observation}[Two different blindnesses]
-\label{obs:blindness}
-Relative to the structure of Proposition~\ref{prop:factorization}:
-\begin{enumerate}
-\item[(i)] The amplitude \eqref{eq:amplitude} is an even function of the net,
-$\mathcal{P}_\mathcal{R} \propto c_{\mathrm{net}}^2$, so it depends on $|c_\beta|$ and on nothing
-else about the decomposition. It reads all three channels, but only through the magnitude of their
-signed total; it is blind both to how that total is composed and to whether it is positive or
-negative. The latter blindness is not an artefact of bookkeeping: in \citep{TurokBoyle2023} the
-sign of $c_\beta$ flips the sign of the coupling $c_\chi$ and hence of $\mathcal R$, but $\delta\chi$
-is a zero-mean Gaussian field, so the sign is invisible in the two-point function that defines
-$\mathcal{P}_\mathcal{R}$.
-\item[(ii)] The tilt \eqref{eq:tilt} is $2\beta_{\alpha_3}/\alpha_3 = -b_{SU(3)}\alpha_3/\pi$, so it
-reads the combination $b_{SU(3)}\alpha_3$, not the $\beta$-coefficient alone. It is independent of
-the positive prefactor $P_{SU(3)}$ and of the $U(1)_Y$ and $SU(2)_L$ channels entirely. This holds
-only under the heuristic wavelength-to-running assumptions of \citep{TurokBoyle2023}.
-\end{enumerate}
-Neither observable resolves the channel decomposition, and the two fail to resolve it in different
-directions: the amplitude aggregates across channels, retains both factors, and discards the sign;
-the tilt isolates one channel and discards its positive prefactor.
-\end{observation}
+Amplitude is blind to the sign of $s$ and to all decompositions with the
+same $|s|$. Tilt, under this prescription, reads the strong running alone.
+At interior points with $s\ne0$ the map has rank two; it does not have rank
+two everywhere (the amplitude differential vanishes at $s=0$).
+Its fibres will be computed explicitly in Section~\ref{sec:bounds}.
+Global sign reversal of an arbitrary signed family preserves gross magnitude
+and cancellation but reverses its net. Such a reversal need not respect the
+constrained sign pattern $(x,-y,-z)$, and is not a second physical state.
 
-\begin{caution}[The complementarity claim, corrected]
-\label{caut:complementarity}
-The first version of this note described the amplitude and tilt as occupying complementary slots
-of one object, in the same diagnostic form as coupling/asymmetry pairs used elsewhere in the
-author's own partition-construction series. That overstated the parallel in two ways, and the
-overstatement is now withdrawn. First, the pair is nested, not complementary: the tilt reads a
-strict sub-factor of what the amplitude reads, since $b_{SU(3)}$ appears in both, while the
-amplitude additionally carries $P_a$ and the subdominant channels. Second, magnitude/logarithmic-derivative
-pairs are generic --- every observable and its running form one --- so recognizing that pattern here
-has limited discriminating power and should be read as shared vocabulary, not as evidence of shared
-structure.
-\end{caution}
-
-\section{The signed context and its descriptors}
+\section{Signed measures and cancellation diagnostics}
 \label{sec:descriptors}
-
-\begin{definition}[Signed $L^1$ descriptors]
-\label{def:descriptors}
-For a finite family of signed contributions $\{c_i\}$ set
-\begin{equation}
-\net = \sum_i c_i, \qquad \gross = \sum_i |c_i|, \qquad \kcancel = 1 - \frac{|\net|}{\gross} \in
-[0,1],
-\label{eq:descriptors}
-\end{equation}
-with $\kcancel$ undefined when $\gross = 0$. Note $\kcancel = 1$ exactly when $\net = 0$, i.e.\
-under total cancellation; the physical case treated here has $\net \ne 0$ and hence $\kcancel < 1$.
-Writing $P = \sum_{c_i>0} c_i$ and $N = -\sum_{c_i<0} c_i$ for the positive and negative masses,
-\begin{equation}
-\kcancel = \frac{2\min(P,N)}{P+N}.
-\label{eq:kappa-pn}
-\end{equation}
+\begin{definition}
+For a finite signed family $c=(c_i)$ define
+\[
+ s=\net=\sum_i c_i,\quad G=\gross=\sum_i|c_i|,\quad
+ \kappa=1-|s|/G\quad(G>0).
+\]
+At $G=0$ the index is undefined. Writing $P_+=\sum_{c_i>0}c_i$ and
+$P_-=-\sum_{c_i<0}c_i$ gives
+\[
+ s=P_+-P_-,\quad G=P_++P_-,\quad
+ \kappa=\frac{2\min(P_+,P_-)}{P_++P_-}.
+\]
 \end{definition}
+These are the signed and total variation masses of a discrete signed measure
+\citep{Bogachev2007}. For $s\ne0$, $\cond=G/|s|\in[1,\infty)$ is the
+classical relative condition number of summation under componentwise relative
+perturbations \citep{Higham1993}, and $\kappa=1-1/\cond\in[0,1)$.
+For $s=0,G>0$, $\kappa=1$ directly; the quotient defining $\cond$ is not finite.
+Neither the index nor its monotone transformation is a new invariant.
 
-\begin{proof}[Proof of \eqref{eq:kappa-pn}]
-$\net = P-N$ and $\gross = P+N$, so $1 - |P-N|/(P+N) = \big(P+N-|P-N|\big)/(P+N) = 2\min(P,N)/(P+N)$.
-\end{proof}
+An observable $f(s)$ cannot generally identify $G$; an even $f$ also cannot
+identify the sign of $s$. Conversely $(s,G)$ determines the two sign masses
+$P_\pm=(G\pm s)/2$, not the detailed channel family. Thus the diagnostics
+restore some aggregate information, not the complete decomposition. The signed
+net does retain sign; $G$ and $\kappa$ alone are sign-blind on arbitrary families.
 
-Identity \eqref{eq:kappa-pn} is the structural fact on which the whole of Section~\ref{sec:audit}
-turns: $\kcancel$ is a function of the two sign-class totals and of nothing else. It does not know
-how many channels there are, or which is which.
-
-\begin{proposition}[$\kcancel$ is a bounded reparameterization of the classical condition number of
-a sum]
-\label{prop:condition-number}
-Define $\cond := \gross/|\net|$, for $\net \ne 0$. Then
-\begin{equation}
-\kcancel = 1 - \frac1\cond, \qquad \cond = \frac{1}{1-\kcancel},
-\label{eq:condition-number}
-\end{equation}
-and both directions are exact. The quantity $\cond$ is precisely the factor in the standard
-error bound for floating-point summation, $\big|\widehat{\sum x_i} - \sum x_i\big| \lesssim
-(n-1)u\sum|x_i|$, restated relative to $|\sum x_i|$ \citep{Higham1993}; it is universally called
-the condition number of the summation problem $\{c_i\} \mapsto \sum_i c_i$.
-\end{proposition}
-
-\begin{proof}
-Immediate from Definition~\ref{def:descriptors}: $1 - 1/\cond = 1 - |\net|/\gross = \kcancel$, and
-solving for $\cond$ gives the second form.
-\end{proof}
-
-\begin{remark}
-\label{rem:condition-number-interpretation}
-Proposition~\ref{prop:condition-number} is the reason $\kcancel$ is not presented here as a new
-invariant. For $\net\neq0$, $\cond$ is always a finite real number in $[1,\infty)$ --- the triangle
-inequality gives $\gross\ge|\net|>0$, so $\cond\ge1$, with equality iff the family is
-sign-homogeneous --- and $\kcancel=1-1/\cond$ is an exact, invertible, monotone rescaling of that
-half-open interval onto $\kcancel\in[0,1)$; the value $\cond=\infty$ is never attained by any actual
-finite family with $\net\neq0$, only approached in the limit of Theorem~\ref{thm:monotonicity}(vi).
-The boundary case $\net=0$, $\gross>0$ is separate, not a limit of this formula: there
-$\cond=\gross/|\net|$ is undefined (division by zero), while $\kcancel=1$ exactly, directly from
-Definition~\ref{def:descriptors} rather than from Proposition~\ref{prop:condition-number}. The two
-descriptions agree in spirit --- $\cond\to\infty$ corresponds to $\kcancel\to1$ --- but only the
-$\net\neq0$ case is literally a rescaling of a well-defined $\cond$. The only thing gained by
-working with $\kcancel$ rather than $\cond$ directly, on their common domain, is boundedness. Every
-mathematical result below --- Theorem~\ref{thm:monotonicity} in particular --- can be read
-equivalently as a statement about how the summation condition number of $\{c_i\}$ changes under
-refinement, coarsening, and relabelling of a fixed sum, which is the natural language in which
-numerical analysts already discuss such sums \citep{Higham1993}.
-\end{remark}
-
-\begin{proposition}[Marginal blindness, algebraic form]
-\label{prop:marginal-blindness}
-Let $O = f(\net)$ for some $f$. Then:
-\begin{enumerate}
-\item[(i)] $O$ cannot distinguish two signed families with equal net, whatever their gross
-magnitudes or cancellation indices. In particular the amplitude assigns the same value to
-decomposition \eqref{eq:cbeta}, with $\kcancel = 0.20$, as to a single channel of the same net with
-$\kcancel = 0$.
-\item[(ii)] If in addition $f$ is even --- as it is for the amplitude, $\mathcal{P}_\mathcal{R}
-\propto c_{\mathrm{net}}^2$ --- then $O$ satisfies $O(\net) = O(-\net)$ and is a function of
-$|\net|$ alone, so it is blind to the overall sign as well as to the decomposition.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-(i) is immediate, since $f$ is a function of $\net$ alone. (ii) is the definition of an even
-function.
-\end{proof}
-
-\begin{remark}[This proposition is nearly trivial, and should be labelled as such]
-\label{rem:trivial}
-Proposition~\ref{prop:marginal-blindness} is an observation about functions of a sum: it is the
-elementary statement that a many-to-one observation map cannot be inverted, a standard
-non-identifiability fact \citep{Rothenberg1971}. It carries no information beyond the definition of
-$\mathcal{P}_\mathcal{R}$. Its interest lies entirely in what it licenses one to ask --- how much
-structure is hidden, and relative to what --- and that question is answered by
-Sections~\ref{sec:audit} and~\ref{sec:level2}, not by the proposition. It should not be cited as a
-result.
-\end{remark}
-
-\begin{remark}[The two blindnesses are logically independent]
-\label{rem:logical-independence}
-Sign blindness is not implied by decomposition blindness: an observable $O = \net$ resolves the
-sign while remaining blind to the decomposition. Conversely, an observable of $\gross$ alone would
-be sign-blind while sensitive to the decomposition. The amplitude happens to suffer both. Note also
-that $\kcancel$ itself is invariant under the global flip $c_i \mapsto -c_i$, which interchanges $P$
-and $N$ and leaves \eqref{eq:kappa-pn} unchanged; so the descriptors of Definition~\ref{def:descriptors}
-restore the information the amplitude loses about the decomposition, but not the information it
-loses about the sign. The global sign flip used to establish this is an \emph{algebraic witness}: it
-is not a physically available operation on the Standard Model coefficient $c_\beta$, whose sign is
-fixed once the theory and scale are fixed.
-\end{remark}
-
-\begin{remark}[Logical independence of amplitude and tilt is stronger than stated, but is not
-physical independence]
-\label{rem:functional-independence}
-The amplitude and tilt are also functionally independent on the three-coupling space, not merely
-independent as abstract functionals of different arguments. Treating $(\alpha_Y,\alpha_2,\alpha_3)$
-as free: holding $c_\beta = -0.003082$ fixed and moving $\alpha_3$ from $0.0189$ to $0.0210$, with
-$\alpha_Y$ solved to compensate (giving $\alpha_Y \approx 0.0303$), moves $n_s-1$ from $-0.042112$
-to $-0.046792$; holding $\alpha_3$ fixed and moving $\alpha_2$ over $0.018$--$0.023$ moves $c_\beta$
-over $-0.002966$ to $-0.003236$ with the tilt exactly unchanged, since \eqref{eq:tilt} does not
-depend on $\alpha_2$ at all. So the two observables are genuinely functionally independent on the
-three-coupling space, not merely independent as abstract functionals. This is, however, a statement
-about the \emph{observation map of the model family}: at the Standard Model Planck point the three
-couplings are determined, not free, so the witnesses above describe what the map $(\alpha_Y,\alpha_2,
-\alpha_3) \mapsto (c_\beta, n_s-1)$ can and cannot separate, not a degeneracy among physically
-realized states. (The family is constrained: at $\alpha_3 = 0.017$ there is no real $\alpha_Y$
-holding $c_\beta$ fixed.)
-\end{remark}
-
-\begin{remark}[Signed $L^1$ is not a Fisher simplex]
-\label{rem:not-fisher}
-A companion construction on a different, purely mathematical partition \citep{DeJesusContextResolver2026}
-proves a context-resolver theorem for non-negative context pieces $c_i \ge 0$ with $\sum_i c_i = c$,
-where a warped-product factor telescopes and subcomponent structure lives in Fisher information
-geometry on the resulting probability simplex. The positivity hypothesis is essential and fails
-here: by Corollary~\ref{cor:signs} the gauge decomposition is genuinely signed. Consequently the
-present statement is the signed analogue of marginal blindness, not an instance of it: it is
-algebraic (Proposition~\ref{prop:marginal-blindness}) rather than a telescoping identity, it comes
-with no Fisher-geometric content, and the descriptors of Definition~\ref{def:descriptors} --- the
-Jordan-decomposition total variation mass, not a Fisher metric --- replace the simplex invariants.
-A Fisher treatment would require either normalizing the absolute contributions, which discards
-exactly the sign information at issue, or a genuine signed-context extension of the resolver
-theorem; that extension is not attempted here.
-\end{remark}
-
-\section{Invariance audit}
+\section{Refinement and its limitations}
 \label{sec:audit}
-
-This section asks, for each descriptor of Definition~\ref{def:descriptors}, what must be held
-fixed before the quantity is well defined.
-
-\begin{definition}[Refinement and coarsening]
-\label{def:refinement}
-A family $\{c_j'\}$ refines $\{c_i\}$ if there is a surjection $\pi$ from the index set of $c'$ onto
-that of $c$ with $c_i = \sum_{\pi(j)=i} c_j'$ for every $i$; $\{c_i\}$ then coarsens $\{c_j'\}$. A
-refinement is \emph{sign-homogeneous} if every group $\{c_j' : \pi(j)=i\}$ consists of terms of one
-sign.\footnote{Precisely: a group is sign-homogeneous when no two of its nonzero terms have
-strictly opposite signs; adjoining zero terms changes nothing.}
+\begin{definition}[Refinement]
+A refinement replaces each $c_i$ by assigned children $c_{i,j}$ summing to
+$c_i$. A group is sign-homogeneous when its nonzero children have one sign;
+zeros impose no restriction.
 \end{definition}
-
-\begin{theorem}[Monotonicity, and non-existence of a canonical value]
+\begin{theorem}[Corrected refinement theorem]
 \label{thm:monotonicity}
-Let $\{c_j'\}$ refine $\{c_i\}$. Then
-\begin{enumerate}
-\item[(i)] $\net$ is unchanged;
-\item[(ii)] $\gross' \ge \gross$, with equality if and only if the refinement is sign-homogeneous;
-\item[(iii)] consequently $\kcancel' \ge \kcancel$, with equality under the same condition;
-\item[(iv)] $\kcancel$ is a symmetric function of the multiset $\{c_i\}$ and hence invariant under
-relabelling;
-\item[(v)] merging channels of opposite sign strictly decreases $\kcancel$;
-\item[(vi)] for any family with $\net \ne 0$ and any $\varepsilon>0$ there is a refinement with
-$\kcancel > 1-\varepsilon$, and coarsening to a single channel gives $\kcancel = 0$. Hence over all
-decompositions of a fixed net, $\kcancel$ ranges over the whole of $[0,1)$ and possesses no
-decomposition-free extremum.
-\end{enumerate}
+Under refinement, the net is unchanged and $G'\ge G$, with equality
+if and only if every group is sign-homogeneous. If both indices are defined,
+$\kappa'\ge\kappa$. When $s\ne0$, equality of the indices is equivalent
+to equality of the grosses, and any sign-crossing group makes the inequality
+strict. When $s=0$ and both grosses are positive, both indices equal 1.
+For a fixed nonzero net, arbitrary finite decompositions attain exactly
+$[0,1)$: minimum 0, no maximum, supremum 1.
 \end{theorem}
-
 \begin{proof}
-(i) is the definition of refinement. (ii) By the triangle inequality $|c_i| = |\sum_{\pi(j)=i}
-c_j'| \le \sum_{\pi(j)=i}|c_j'|$, with equality iff the terms in the group share a sign; summing
-over $i$ gives the claim. (iii) $\kcancel = 1-|\net|/\gross$ is strictly increasing in $\gross$ at
-fixed $\net \ne 0$, so (ii) transfers. (iv) is immediate from \eqref{eq:kappa-pn}. (v) is (iii) read
-in reverse. For (vi), choose any component $c_r$ and refine it as $c_r = (c_r+X) + (-X)$ for
-$X > \max\{0,-c_r\}$, which is a refinement in the sense of Definition~\ref{def:refinement} because
-the two pieces are assigned to $c_r$ and sum to it. The net is unchanged, while the gross increases
-by $|c_r+X|+X-|c_r| = c_r+2X-|c_r| \to \infty$ as $X\to\infty$, so $\kcancel' \to 1$. Coarsening the
-whole family to $\{\net\}$ gives $\gross = |\net|$ and $\kcancel = 0$. More generally, for fixed
-$\net = n \ne 0$ the two-component decompositions $\big(\tfrac{G+n}{2}, -\tfrac{G-n}{2}\big)$,
-$G \ge |n|$, have net $n$ and gross $G$, realizing every value $\kcancel = 1-|n|/G$ in $[0,1)$.
+Finite additivity preserves $s$. The triangle inequality in every group
+proves $G'\ge G$ and its sign-homogeneity equality condition.
+For $G>0$, the derivative of $1-|s|/G$ with respect to $G$ is
+$|s|/G^2$, positive precisely when $s\ne0$.
+For any $k\in[0,1)$ put $G=|s|/(1-k)$ and take the two entries
+$(G+s)/2$ and $-(G-s)/2$. They realize the desired net and index.
+A finite family with $s\ne0$ cannot attain 1.
 \end{proof}
+The refinement $(1,-1)\mapsto(2,-1,-1)$ increases $G$ from 2 to 4 but
+leaves $\kappa=1$; this disproves the third revision's unqualified strictness
+and equality clause. Refining a zero vector may create positive gross,
+but no comparison with its initially undefined index is then meaningful.
+Coarsening is the reverse operation; opposite-sign merging decreases the
+index strictly only when the net is nonzero.
 
-\begin{remark}[Every construction in Theorem~\ref{thm:monotonicity}(vi) is an algebraic witness,
-not a physical decomposition]
-\label{rem:witness}
-The refinement $c_r = (c_r+X)+(-X)$ and the two-component family $\big(\tfrac{G+n}{2},
--\tfrac{G-n}{2}\big)$ are constructed purely to demonstrate that $\kcancel$ has no
-decomposition-free supremum; they are not claimed to correspond to any physically realizable
-splitting of a Standard Model gauge-sector coefficient. The distinction matters because it is easy
-to conflate ``$\kcancel$ can be made arbitrarily close to $1$ by \emph{some} refinement'' with
-``the gauge sector's cancellation is arbitrarily close to total'' --- the theorem licenses only the
-first statement. The one refinement in this note that \emph{is} physically motivated ---
-gauge-boson versus matter, at fixed perturbative order and scale --- is treated separately, in
-Section~\ref{sec:level2}, precisely because it is not one of these algebraic witnesses.
-\end{remark}
+Gross magnitude and the nonzero-net condition number can be unbounded.
+The cancellation index cannot: phrases such as ``unbounded cancellation
+index'' and ``no supremum'' were incorrect. For $X\ge0$, splitting a component as
+$(c+X,-X)$ crosses signs only when $X>\max(0,-c)$; below that threshold
+it is sign-homogeneous. Such witnesses are algebraic decompositions,
+not alternative Standard Model realizations.
 
-\begin{remark}[The threshold in (vi) is not cosmetic]
-\label{rem:threshold}
-The condition $X > \max\{0,-c_r\}$ is exactly what forces the refinement to cross the sign
-boundary. Refining the strong channel of \eqref{eq:cbeta}, for which $c_r<0$, with
-$X=10^{-3} < -c_r$ leaves both pieces negative: the refinement is sign-homogeneous, the gross is
-unchanged, and $\kcancel$ stays at $0.1975$, in accordance with (ii). Taking $X=10^{-2}$ crosses the
-threshold and gives $\kcancel = 0.829$; $X=1$ gives $\kcancel = 0.998$.
-\end{remark}
+\paragraph{Perturbative orders are different objects.}
+Adding a genuinely new contribution generally changes the net and is not a
+refinement in this theorem. For instance $(2,-1)$ has $\kappa=2/3$, but
+$(2,-1,1)$ has $\kappa=1/2$. A negative added term can instead increase the
+index. There is no monotonicity theorem across perturbative orders.
+Only a net-preserving reassignment or splitting of a fixed expression has
+the preceding property.
 
-Theorem~\ref{thm:monotonicity} is the reason the first version of this note overstated its case: it
-shows that $\kcancel$ is not a property of a physical system but of a stated resolution of that
-system, and that no refinement is distinguished by the formalism itself. Two further dependences,
-which are not decomposition choices at all, must also be fixed.
-
-\paragraph{Truncation.} Coefficients \eqref{eq:cbeta} are the leading $O(\alpha^2)$ perturbative
-contribution; the Standard Model free energy is known to higher order. At higher orders the
-expansion contains mixed-coupling terms ($\alpha_Y\alpha_2$, $\alpha_2\alpha_3$, and, absent the
-emergent-Higgs hypothesis, terms in the top Yukawa and the Higgs quartic), which belong to no
-single gauge factor. Beyond one loop the gauge beta functions of a general quantum field theory mix
-different gauge couplings, Yukawa couplings, and scalar couplings \citep{MachacekVaughn1983}; the
-Standard Model's own three-loop gauge beta functions have been computed explicitly and confirm this
-structure \citep{Mihaila2012}. The one-channel-per-simple-factor decomposition therefore ceases to
-be closed and canonical beyond leading order: accommodating such terms requires either interaction
-channels indexed by pairs of factors, or a stated convention assigning each mixed term to one
-factor. This is not an impossibility --- decompositions still exist --- but it means the channel set
-is itself a further modelling choice, and by Theorem~\ref{thm:monotonicity} that choice moves
-$\kcancel$.
-
-\paragraph{Renormalization scale.} Each $c_a$ depends on $\mu$ through $\alpha_a(\mu)$, and the
-three couplings run at different rates, so $\kcancel$ runs too. Table~\ref{tab:scale} records the
-effect.
-
-\begin{table}[t]
-\centering
+\begin{center}
 \small
-\begin{tabular}{@{}l r r r r r@{}}
+\begin{tabular}{@{}p{0.47\linewidth}p{0.45\linewidth}@{}}
 \toprule
-Scale & $\alpha_Y$ & $\alpha_2$ & $\alpha_3$ & $\net$ & $\kcancel$ (level 1) \\
+Operation & Consequence\\
 \midrule
-Planck & 0.0181 & 0.0203 & 0.0189 & $-3.08\times 10^{-3}$ & 0.197 \\
-Electroweak & 0.0102 & 0.0338 & 0.1184 & $-1.16\times 10^{-1}$ & 0.002 \\
+Relabelling; sign-homogeneous refinement & $s,G,\kappa$ unchanged\\
+Sign-crossing refinement & $s$ fixed, $G$ increases; $\kappa$ increases if $s\ne0$\\
+Global sign reversal & $s\mapsto-s$; $G,\kappa$ unchanged\\
+Consistent hypercharge normalization & All three unchanged\\
+Adding higher-order terms & Net and diagnostics can change; no monotone direction\\
+Changing physical thermal scale & Couplings and diagnostics generally change\\
 \bottomrule
 \end{tabular}
-\caption{Scale dependence of the level-1 index, evaluating \eqref{eq:cbeta} with couplings at two
-scales. The electroweak row is illustrative of the running only: it applies the same
-high-temperature expression at a much lower scale, where the perturbative hierarchy and the
-applicability of the high-$T$ expansion both differ, and the electroweak couplings used here are
-textbook values not drawn from a cited source (unlike the Planck row, which is
-\citet{Buttazzo2013} via \citet{TurokBoyle2023}). The point is the two orders of magnitude, not the
-second digit.}
-\label{tab:scale}
-\end{table}
+\end{center}
+At fixed physical temperature exact observables are renormalization-group
+invariant; residual scheme/renormalization-scale dependence of a truncated
+calculation must not be confused with changing the physical scale itself.
+The direct-product split used here has no Abelian kinetic-mixing ambiguity;
+extensions with several Abelian factors require their own basis audit.
 
-\paragraph{Scheme and normalization.} At one loop the $b_a$ are scheme-independent, and the choice
-between Standard-Model and grand-unified normalization of hypercharge leaves $c_a$ invariant, since
-$g_1 \mapsto \lambda g_1$ is compensated by $b_1 \mapsto b_1/\lambda^2$. Beyond one loop, scheme
-dependence enters through both the $\beta$ coefficients and the extracted couplings. Basis changes
-are not a source of ambiguity here: the gauge group is a direct product of simple factors and each
-contributes a distinct gauge-invariant operator, so there is no mixing to choose. (This last
-stability would fail for extensions with several abelian factors, where kinetic mixing makes the
-abelian split basis-dependent.)
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}p{0.34\linewidth} p{0.20\linewidth} p{0.36\linewidth}@{}}
-\toprule
-Operation & Effect on $\kcancel$ & Reason \\
-\midrule
-Relabelling channels & unchanged & Theorem~\ref{thm:monotonicity}(iv) \\
-Merging channels of like sign & unchanged & Theorem~\ref{thm:monotonicity}(ii) \\
-Merging channels of opposite sign & decreases & Theorem~\ref{thm:monotonicity}(v) \\
-Splitting into like-sign pieces & unchanged & Theorem~\ref{thm:monotonicity}(ii) \\
-Splitting across the sign boundary & increases, unbounded & Theorem~\ref{thm:monotonicity}(iii),(vi) \\
-Global sign flip $c_i \mapsto -c_i$ & unchanged & interchanges $P,N$ in \eqref{eq:kappa-pn} \\
-Change of basis & unchanged & direct-product gauge group; no mixing at this order \\
-Hypercharge normalization (SM $\leftrightarrow$ GUT) & unchanged & $g_1\mapsto\lambda g_1$, $b_1 \mapsto b_1/\lambda^2$ \\
-Renormalization scheme & unchanged at one loop & one-loop $b_a$ scheme-independent \\
-Loop order / truncation & changes, channel set not closed & \citet{MachacekVaughn1983,Mihaila2012} \\
-Renormalization scale $\mu$ & changes, strongly & Table~\ref{tab:scale} \\
-\bottomrule
-\end{tabular}
-\caption{Invariance audit for the cancellation index. The same classification applies to $\gross$;
-$\net$ is unchanged by every operation in the first six rows and changes only with truncation and
-scale.}
-\label{tab:audit}
-\end{table}
-
-\section{An alternative, physically meaningful decomposition}
+\section{Two specified resolutions}
 \label{sec:level2}
-
-Theorem~\ref{thm:monotonicity} says refinement can change $\kcancel$. The relevant question is
-whether any \emph{natural} refinement does. It does, and the refinement in question is displayed in
-the Turok--Boyle paper itself.
-
-By Proposition~\ref{prop:factorization}, $c_a = -P_a\alpha_a^2\big(\tfrac{11}{3}C_A^{(a)} -
-\tfrac43 S_F^{(a)}\big)$. The bracket is a difference of an antiscreening (gauge-boson loop) term
-and a screening (matter loop) term of opposite signs --- exactly the split Turok and Boyle write out
-as $(11-\tfrac23 n_f)$ for $SU(3)$. Resolving it gives the level-2 family
+Level 1 is $(x,-y,-z)$ and has $G_1=x+y+z$.
+At fixed thermal factor $P_a$, resolve only the beta coefficient:
 \begin{equation}
-c_a^{\mathrm{gauge}} = -P_a\alpha_a^2 \cdot \tfrac{11}{3}C_A^{(a)}, \qquad
-c_a^{\mathrm{matter}} = +P_a\alpha_a^2 \cdot \tfrac43 S_F^{(a)}.
-\label{eq:level2}
+ c_a^{\mathrm{gauge}}=-P_a\alpha_a^2\frac{11C_A}{3},\qquad
+ c_a^{\mathrm{fermion}}=P_a\alpha_a^2\frac{4S_F}{3}.
+ \label{eq:level2}
 \end{equation}
-This is a legitimate refinement at one loop, where $b_a$ literally is that sum; it is diagrammatic
-bookkeeping, not a claim that the two pieces are separately observable.
+This is a gauge-loop/fermion-loop beta-coefficient refinement. Since $P_a$
+itself contains matter interactions, the split is not the complete thermal
+free energy separated into pure gauge and pure matter parts. The entries
+are not separately observable plasma energies.
 
-\begin{caution}[Correction of a factual error in the previous version]
-\label{caut:sign-correction}
-The first version of this note stated, in its abstract, in its main text, in a figure caption, and
-in its conclusion, that the hypercharge and weak contributions are sign-opposed and partially
-cancel before combining with the dominant strong contribution. This is incorrect. At level~1 the
-weak and strong channels carry the \emph{same} sign; only hypercharge is positive. Moreover a sum
-has no sequencing, so ``before combining'' has no content, and by \eqref{eq:kappa-pn} the index is
-$\kcancel = 2c_{U(1)}/\gross$: it is determined entirely by the single positive channel and says
-nothing whatever about any cancellation between the weak and strong channels. The correct level-1
-statement is: one channel of three is positive, it carries $9.9\%$ of the gross magnitude, and
-$\kcancel$ is twice that fraction.
-\end{caution}
+For the group data above the six slots are
+\[
+ (0,x,-11y/5,6y/5,-11z/7,4z/7).
+\]
+There are five nonzero slots when all three couplings are positive.
+In particular, the gross and its relation to Level 1 are derived, not assumed:
+\begin{equation}
+ G_2=x+\frac{17}{5}y+\frac{15}{7}z,\qquad
+ G_2-G_1=\frac{12}{5}y+\frac87z\ge0.
+ \label{eq:gross2}
+\end{equation}
+At $m>0$, $y+z>0$ implies $\kappa_2>\kappa_1$; at zero net and positive
+gross both indices equal 1. This motivated comparison remains relative
+to two stated resolutions, not a decomposition-independent physical property.
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}ll r l@{}}
-\toprule
-\multicolumn{2}{l}{Level 1: gauge factors} & \multicolumn{2}{l}{Level 2: gauge-boson / matter} \\
-\cmidrule(r){1-2}\cmidrule(l){3-4}
-Channel & $c_a$ & Channel & value \\
-\midrule
-$U(1)_Y$ & $+3.792\times 10^{-4}$ & $U(1)_Y$ matter & $+3.792\times 10^{-4}$ \\
-$SU(2)_L$ & $-5.437\times 10^{-4}$ & $SU(2)_L$ gauge & $-1.196\times 10^{-3}$ \\
- & & $SU(2)_L$ matter & $+6.525\times 10^{-4}$ \\
-$SU(3)_c$ & $-2.917\times 10^{-3}$ & $SU(3)_c$ gauge & $-4.584\times 10^{-3}$ \\
- & & $SU(3)_c$ matter & $+1.667\times 10^{-3}$ \\
-\midrule
-$\net$ & $-3.082\times 10^{-3}$ & $\net$ & $-3.082\times 10^{-3}$ (unchanged) \\
-$\gross$ & $3.840\times 10^{-3}$ & $\gross$ & $8.479\times 10^{-3}$ \\
-$\kcancel$ & $0.197$ & $\kcancel$ & $0.637$ \\
-\bottomrule
-\end{tabular}
-\caption{The same coefficient at two resolutions, using the Planck-scale couplings of
-\citet{Buttazzo2013} as quoted in \citet{TurokBoyle2023}. The net is identical by construction; the
-gross more than doubles and the cancellation index triples. The $U(1)_Y$ channel has no
-gauge-boson piece because $C_A=0$ (Corollary~\ref{cor:signs}).}
-\label{tab:levels}
-\end{table}
+\section{Sharp partial identification}
+\label{sec:bounds}
+\begin{theorem}[Complete fibre and sharp Level 2 bound]
+\label{thm:bounds}
+Fix $m,z\ge0$ and allow $x,y\ge0$. The entire solution set to
+$|x-y-z|=m$ is the union, for $\sigma\in\{+1,-1\}$, of rays
+\begin{equation}
+ y=t,\quad x=t+z+\sigma m,\quad
+ t\ge\ell_\sigma:=\max(0,-z-\sigma m).
+ \label{eq:fibre}
+\end{equation}
+For $m>0$ the rays are disjoint; for $m=0$ they coincide.
+On each ray
+\begin{equation}
+ G_1=2t+2z+\sigma m,\qquad
+ G_2=\frac{22}{5}t+\frac{22}{7}z+\sigma m.
+ \label{eq:fibregross}
+\end{equation}
+For $m>0$ define
+\begin{align}
+ B_+&=m+\frac{22}{7}z,\label{eq:bplus}\\
+ B_-&=\begin{cases}
+       \frac{17}{5}m-\frac{44}{35}z,&0\le z\le m,\\
+       \frac{22}{7}z-m,&z\ge m.
+       \end{cases}\label{eq:bminus}
+\end{align}
+The branch ranges of $G_2$ and $\kappa_2$ are respectively
+$[B_\sigma,\infty)$ and $[1-m/B_\sigma,1)$.
+The sign-independent range is $[1-m/B,1)$, where
+\begin{equation}
+ B=\min(B_+,B_-)=
+ \begin{cases}
+ m+22z/7,&0\le z\le6m/11,\\
+ 17m/5-44z/35,&6m/11\le z\le m,\\
+ 22z/7-m,&z\ge m.
+ \end{cases}
+ \label{eq:bmin}
+\end{equation}
+All lower endpoints are attained. The supremum is 1, never attained.
+\end{theorem}
+\begin{proof}
+Solving $x-y-z=\sigma m$ gives \eqref{eq:fibre}, and nonnegativity gives
+exactly its lower endpoint. Substitution in the derived grosses gives
+\eqref{eq:fibregross}; these are strictly increasing affine functions of $t$.
+Their endpoint values give \eqref{eq:bplus}--\eqref{eq:bminus}.
+For $z\le m$, $B_--B_+=(12m-22z)/5$; for $z\ge m$ it is $-2m$.
+This proves the branch switch and \eqref{eq:bmin}. Since $m>0$,
+$1-m/G_2$ is strictly increasing in $t$ and tends to 1.
+Every intermediate $g\ge B_\sigma$ is attained uniquely on that branch at
+$t=\frac5{22}(g-22z/7-\sigma m)$. Hence the stated interval contains no
+holes, and no strictly stronger lower or upper bound follows from these
+constraints alone.
+\end{proof}
+The extremizers are $(x,y)=(z+m,0)$ on the positive branch and
+$(\max(z-m,0),\max(m-z,0))$ on the negative branch.
+The winning branch is positive for $z/m<6/11$, negative for $z/m>6/11$;
+at equality there are two distinct minimizing points. The two negative-branch
+formulas agree at $z=m$, where $x=y=0$ at its endpoint.
+Thus for $m>0$ the lower envelope is the dimensionless function
+\[
+ f(r)=1-1/b(r),\qquad r=z/m,\qquad
+ b(r)=\begin{cases}1+22r/7&r\le6/11,\\
+ 17/5-44r/35&6/11\le r\le1,\\22r/7-1&r\ge1.
+ \end{cases}
+\]
+Here and throughout $r\ge0$. The envelope is not monotone in $r$.
 
 \begin{figure}[t]
 \centering
-\begin{minipage}{0.47\textwidth}
-\centering
-\begin{tikzpicture}[x=1.05cm,y=1.7cm]
-  \foreach \y in {0.5,0.0,-0.5,-1.0,-1.5,-2.0,-2.5,-3.0}
-    \draw[gray!25] (-0.2,\y) -- (3.2,\y);
-  \foreach \y in {0.5,0.0,-1.0,-2.0,-3.0}
-    \node[left,font=\tiny] at (-0.25,\y) {\y};
-  \draw[thick] (-0.2,0) -- (3.2,0);
-  \fill[blue!60] (0.25,0) rectangle (0.75,0.3792);
-  \fill[red!70] (1.25,-0.5437) rectangle (1.75,0);
-  \fill[red!70] (2.25,-2.9170) rectangle (2.75,0);
-  \node[font=\tiny] at (0.5,-3.45) {$U(1)_Y$};
-  \node[font=\tiny] at (1.5,-3.45) {$SU(2)_L$};
-  \node[font=\tiny] at (2.5,-3.45) {$SU(3)_c$};
-  \node[font=\tiny,rotate=90] at (-1.0,-1.25) {contribution to $c$ ($\times 10^{-3}$)};
-\end{tikzpicture}\\[4pt]
-{\footnotesize (a) Level 1: $\kcancel=0.197$\\ $\net=-3.082\times10^{-3}$, $\gross=3.840\times10^{-3}$}
-\end{minipage}
-\hfill
-\begin{minipage}{0.5\textwidth}
-\centering
-\begin{tikzpicture}[x=1.15cm,y=1.0cm]
-  \foreach \y in {2,1,0,-1,-2,-3,-4}
-    \draw[gray!25] (-0.2,\y) -- (5.2,\y);
-  \foreach \y in {2,0,-2,-4}
-    \node[left,font=\tiny] at (-0.25,\y) {\y};
-  \draw[thick] (-0.2,0) -- (5.2,0);
-  \fill[blue!60] (0.25,0) rectangle (0.75,0.3792);
-  \fill[red!70] (1.25,-1.196) rectangle (1.75,0);
-  \fill[blue!60] (2.25,0) rectangle (2.75,0.6525);
-  \fill[red!70] (3.25,-4.584) rectangle (3.75,0);
-  \fill[blue!60] (4.25,0) rectangle (4.75,1.667);
-  \node[font=\tiny,anchor=north east,rotate=40] at (0.75,-4.35) {$U(1)_Y$ matter};
-  \node[font=\tiny,anchor=north east,rotate=40] at (1.75,-4.35) {$SU(2)_L$ gauge};
-  \node[font=\tiny,anchor=north east,rotate=40] at (2.75,-4.35) {$SU(2)_L$ matter};
-  \node[font=\tiny,anchor=north east,rotate=40] at (3.75,-4.35) {$SU(3)_c$ gauge};
-  \node[font=\tiny,anchor=north east,rotate=40] at (4.75,-4.35) {$SU(3)_c$ matter};
-\end{tikzpicture}\\[10pt]
-{\footnotesize (b) Level 2: $\kcancel=0.637$ (same net)\\ $\net=-3.082\times10^{-3}$ (unchanged), $\gross=8.479\times10^{-3}$}
-\end{minipage}
-\caption{The trace-anomaly coefficient at two resolutions. (a) The three gauge factors:
-$\kcancel=0.197$, and the entire index is carried by the single positive $U(1)_Y$ channel, since
-$\kcancel=2\min(P,N)/\gross$ and $P=c_{U(1)}$. (b) The gauge-boson/matter refinement of
-\eqref{eq:level2}: identical net, larger gross, $\kcancel=0.637$. Neither value is more correct
-than the other; each describes a stated resolution. Blue denotes positive contributions, red
-negative. Values as in Table~\ref{tab:levels}.}
-\label{fig:levels}
+\includegraphics[width=.94\linewidth]{figures/sharp-envelope.pdf}
+\caption{Sharp Level 2 lower envelope for the algebraic observation map.
+The two dashed curves are the branch minima. The filled point is the actual
+nominal cancellation; the open point is its lower bound at the same $z/m$.
+The branch switch is $6/11$ and the negative-branch formula changes at 1.
+No claim of physical realizability of the full envelope is made.}
+\label{fig:envelope}
 \end{figure}
 
-\begin{remark}[Why the refinement does not empty the diagnostic]
-\label{rem:survives}
-Three things survive Theorem~\ref{thm:monotonicity} and Table~\ref{tab:levels}
-(Figure~\ref{fig:levels}). First, the
-direction of the effect is fixed, not arbitrary: by Theorem~\ref{thm:monotonicity}(iii) refinement
-can only raise $\kcancel$, so level-1 values are lower bounds on the cancellation visible at any
-finer resolution of the same object, and the statement ``at least a fifth of the mobilized gauge
-magnitude does not appear in the net, at the coarsest gauge-factor resolution'' is well posed and
-true. Second, the blindness statement strengthens rather than weakens under refinement: the
-amplitude is a function of $\net$, which Theorem~\ref{thm:monotonicity}(i) shows is invariant under
-the entire refinement hierarchy, so the amplitude is blind not to one alternative decomposition but
-to all of them simultaneously. Third, the pair $(\net, \kcancel)$ remains a legitimate descriptor
-of a \emph{stated} resolution, in the way that a coarse-graining scale is a legitimate parameter
-rather than an embarrassment. What must be abandoned is the reading of $\kcancel$ as a number
-attaching to the Standard Model; what replaces it is $\kcancel$ as a resolution-depth coordinate:
-the pair $(0.20, 0.64)$ for levels 1 and 2 is more informative than either number alone, because the
-gap between them is the amount of sign structure that the gauge-factor labelling conceals ---
-unlike the algebraic witnesses of Remark~\ref{rem:witness}, this gap is realized by a refinement of
-the same physical expression at fixed order and scale, and is therefore the one genuinely physical
-comparison available at this order.
-\end{remark}
+\paragraph{All boundaries and strict positivity.}
+When $z=0,m>0$, the positive and negative branch minima of $\kappa_2$ are
+0 and $12/17$, respectively. When $m=0,z>0$, $x=y+z$ and every point has
+$\kappa_1=\kappa_2=1$; there is no strict monotonicity of the indices.
+When $m=z=0$, $x=y=t$: at $t>0$ both indices equal 1, and at $t=0$ they
+are undefined. On the full fibre gross attains zero; on the domain of the
+indices its infimum zero is not attained.
 
-\section{Consistency of the two readings}
-\label{sec:consistency}
+If all three couplings must be strictly positive, the fibre is empty for
+$z=0$. For $z>0$, replace $t\ge\ell_\sigma$ by $t>\ell_\sigma$.
+For $m>0$ every lower index endpoint becomes an unattained infimum,
+with full range $(1-m/B_\sigma,1)$ on each branch and $(1-m/B,1)$ overall.
+Taking $t=\ell_\sigma+\varepsilon$ and $\varepsilon\downarrow0$ proves
+sharpness. The zero-net positive-gross index remains identically 1.
 
-The first version of this note contained a tension it did not acknowledge. Reading~1 was built on
-the plasma/$\beta$ factorization; Reading~2 computed $\kcancel$ on the unfactorized gauge channels.
-But the $\beta$ factor is exactly where the additional sign structure lives
-(Section~\ref{sec:level2}), so the first reading endorses a resolution the second ignores. One
-cannot celebrate the factorization and then treat the unfactorized channel as the natural unit
-without argument.
+\begin{corollary}[Level 1 and the joint image]
+For $m>0$ the Level 1 branch minima are
+$A_+=m+2z$ and $A_-=\max(m,2z-m)$. Its total attainable cancellation
+interval is
+\[
+ [1-m/A,1),\qquad A=\max(m,2z-m).
+\]
+In particular the lower bound is zero for $z\le m$.
+Strict positivity and zero-net cases follow the same endpoint rules as above.
+On a sign branch the joint image satisfies
+\begin{equation}
+ G_2=\frac{11}{5}G_1-\frac{44}{35}z-\frac65\sigma m.
+ \label{eq:joint}
+\end{equation}
+Consequently $G_1,G_2,m,z$ determine the sign when $m>0$, although the two
+adopted observations alone do not.
+\end{corollary}
+\begin{proof}
+Evaluate $G_1$ in \eqref{eq:fibregross} at $\ell_\sigma$ and use its
+strictly positive slope. Eliminating $t$ gives \eqref{eq:joint}; its last
+term distinguishes $\sigma=+1$ from $-1$ at $m>0$.
+\end{proof}
+This sign recovery is specific to the constrained pattern and two
+resolutions; it does not contradict sign-flip invariance on arbitrary signed
+families. The fibre itself has two components when $m>0$, but each index's
+attainable set is connected because its two branch intervals overlap.
+The invisible direction $(x,y,z)\mapsto(x+u,y+u,z)$ parametrizes each
+branch wherever nonnegativity is maintained.
 
-The present version resolves this by placing both readings on the two-level structure of
-Proposition~\ref{prop:factorization} from the outset. Level~1 supports the amplitude's aggregation
-statement; level~2 supports the tilt's factor-selection statement and supplies the refinement of
-Section~\ref{sec:level2}. Observation~\ref{obs:blindness} is then a single statement about one
-object at a stated resolution, and Table~\ref{tab:levels} reports both resolutions rather than
-silently choosing one. The unified reading is:
+\paragraph{Additional restrictions.}
+Any admissible subset retains the proved lower bound, but need not attain or
+approach it. For example imposing caps $x\le X$, $y\le Y$ restricts a
+branch to
+\[
+ \ell_\sigma\le t\le U_\sigma:=\min(Y,X-z-\sigma m).
+\]
+It is empty if $U_\sigma<\ell_\sigma$; otherwise its exact gross and index
+endpoints follow from \eqref{eq:fibregross}. A finite cap gives a maximum
+strictly below 1 at $m>0$. This is a conditional algebraic result, not a
+choice of a phenomenological perturbativity threshold.
 
-\begin{quote}
-Both Turok--Boyle observables are projections of a two-level signed structure that neither of them
-resolves. The amplitude projects onto the magnitude of the signed sum across level-1 channels; the
-tilt projects onto one level-2 factor of one level-1 channel. The descriptors $\gross$ and
-$\kcancel$ quantify what is lost in the first projection, relative to a stated resolution, and are
-monotone in that resolution.
-\end{quote}
+\section{Exact nominal evaluation and rounding sensitivity}
+\label{sec:numerics}
+Treating the three finite decimal inputs as exact rationals gives
+\[
+ x=\frac{32761}{86400000},\qquad y=\frac{782971}{1440000000},\qquad
+ z=\frac{583443}{200000000}.
+\]
+The following fractions specify the nominal numbers exactly; displayed
+decimals are approximations, not additional physical precision.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Exact value & Approximation\\
+\midrule
+$s$ & $-66566159/21600000000$ & $-0.00308176662037037$\\
+$G_1$ & $82946659/21600000000$ & $0.003840123101851852$\\
+$G_2$ & $183147151/21600000000$ & $0.008479034768518518$\\
+$\kappa_1$ & $16380500/82946659$ & $0.19748233620838182$\\
+$\kappa_2$ & $10598272/16649741$ & $0.636542754629036$\\
+$z/m$ & $63011844/66566159$ & $0.9466047755587039$\\
+$B_-$ & $147110051/21600000000$ & $0.006810650509259259$\\
+$B_+$ & $264603383/21600000000$ & $0.01225015662037037$\\
+$1-m/B_-$ & $7322172/13373641$ & $0.5475077430297404$\\
+$1-m/B_+$ & $198037224/264603383$ & $0.7484304310651992$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The negative-branch endpoint is $x=0,y=m-z$, so the sharp sign-independent
+bound is $7322172/13373641$. For a rigorous decimal inequality it is safe
+to write $\kappa_2\ge0.547507743029740$; rounding it upward would not be
+valid. At the nominal point Level 1 cancellation is about $19.75\%$,
+\emph{less} than one fifth. The strong contribution is about $94.66\%$ of
+$|s|$, consistent with the source's rounded $95\%$.
 
-\section{Epistemic tiers}
-\label{sec:tiers}
+\begin{figure}[t]
+\centering
+\includegraphics[width=.96\linewidth]{figures/levels.pdf}
+\caption{Nominal signed coefficients at the two resolutions. Level 2 resolves
+beta-function contributions at fixed thermal factor, not separate observable
+energies. Both nets are identical; the five nonzero Level 2 entries have
+larger total variation. Figures are generated from rational inputs.}
+\end{figure}
+The corrected unextrapolated amplitude is approximately
+$8.67514266\times10^{-11}$ rather than $5.85282958\times10^{-11}$ from the
+old prefactor. These are not precision empirical predictions. None of the
+bounds above uses that numerical amplitude: $m$ is computed directly from
+the specified couplings.
 
-\paragraph{Tier 1 --- exact algebra, given the stated inputs.} Equation \eqref{eq:cbeta} as an
-expression, and the numerical values of Tables~\ref{tab:levels} and~\ref{tab:scale} computed from
-it. The uniform algebraic factorization $c_a=-P_a\alpha_a^2 b_a$ with $P_a>0$
-(Proposition~\ref{prop:factorization}) and the sign attribution of Corollary~\ref{cor:signs}. (The
-thermal reading of $P_a$ is Tier~2 for $SU(3)$ and is not claimed at all for the other two
-channels; see Caution~\ref{caut:algebraic}.) The descriptor identities \eqref{eq:descriptors},
-\eqref{eq:kappa-pn}. The condition-number identity of Proposition~\ref{prop:condition-number}. The
-monotonicity theorem (Theorem~\ref{thm:monotonicity}) and the invariance audit of
-Table~\ref{tab:audit}. The algebraic marginal-blindness of Proposition~\ref{prop:marginal-blindness},
-with the caveat of Remark~\ref{rem:trivial}. That the signed decomposition is not a Fisher simplex
-(Remark~\ref{rem:not-fisher}).
+If each coupling was rounded to four decimal places, take its independent
+closed interval of radius $0.00005$. Exact arithmetic at the eight corners
+certifies the outward-rounded enclosures
+\[
+\begin{split}
+0.195575607657619&\le\kappa_1\le0.199405316986629,\\
+0.635730938282333&\le\kappa_2\le0.637358819306239,\\
+0.547062552030574&\le f(z/m)\le0.547955023409814.
+\end{split}
+\]
+The box stays on $s<0$ and $6m/11<z<m$. In squared-coupling coordinates
+each relevant ratio is linear-fractional with a positive denominator;
+fixing two coordinates makes it monotone or constant in the third.
+Thus corner extrema are rigorous, not just sampled estimates.
+These intervals describe rounding sensitivity only, not experimental
+uncertainties, correlations, or errors in the cosmological approximation.
 
-\paragraph{Tier 2 --- results imported from Turok and Boyle under their own stated assumptions.}
-That $\mathcal{P}_\mathcal{R} \propto (c_\beta/N_{\mathrm{eff}})^2$, a derivation internal to a
-framework this note does not assess. And, in particular, the tilt relation \eqref{eq:tilt} and the
-plasma/$\beta$ interpretation of the two factors, which Turok and Boyle explicitly present as
-heuristic and dependent on assumptions they state they have not verified. Any diagnostic reading of
-the tilt inherits that status.
-
-\paragraph{Tier 3 --- structural interpretation offered here, not established.} The reading of the
-amplitude and tilt as two blindnesses of one object (Observation~\ref{obs:blindness}); the reading
-of $\kcancel$ as a resolution-depth coordinate (Remark~\ref{rem:survives}); the suggestion that the
-level-1/level-2 gap is a meaningful quantity rather than an artefact of a convenient split. These
-are organizational proposals, falsifiable only in the weak sense that a better-motivated canonical
-decomposition, if one existed, would displace them.
-
-\paragraph{Tier 4 --- not claimed, and explicitly disavowed.} Any physical equivalence between the
-signed-decomposition framework and the Turok--Boyle construction. Any derivation, validation,
-extension, or critique of their result --- including any position on the pathologies identified by
-\citet{ClineHell2026}. Any Fisher-geometric treatment of the signed decomposition absent an
-explicit signed-context extension of the resolver theorem. Any reading of $\kcancel$ as a property
-of the Standard Model, of the gauge sector, or of any physical system rather than of a stated
-decomposition at a stated scale and truncation. Any reading of $\kcancel$ as a newly discovered
-mathematical invariant, rather than the reparameterization of Proposition~\ref{prop:condition-number}.
-Any suggestion that the numerical closeness of $\kcancel$ to $1/5$ is meaningful.
-
-\section{Limitations}
+\section{Physical scope and interpretation}
 \label{sec:limitations}
+Four levels of claim must remain separate.
+\begin{enumerate}
+\item \textbf{Mathematical theorem.} The fibre and sharp bounds are exact for
+\eqref{eq:xyz} and the adopted map. The optimization is elementary, and
+its extremizers prove no stronger bound follows from its constraints alone.
+\item \textbf{Conditional diagnostic.} Interpreting fixed $m,z$ as fixed
+amplitude and tilt inherits all Turok--Boyle assumptions, particularly the
+strong-channel approximation. The existence of a mathematical fibre does
+not certify physical degeneracy throughout it.
+\item \textbf{Physically realized states.} SM couplings determined by
+external measurements and RG evolution are not three freely adjustable
+coordinates. The minimizing nominal point has $\alpha_Y=0$; the positive
+branch endpoint has $\alpha_2=0$. They are admissible boundary points of
+the mathematical domain, not realized Standard Model states.
+\item \textbf{Empirical constraint.} No confidence region on cosmological
+states is inferred here. Such a result would need observational uncertainties,
+an all-channel response law and a controlled validity domain.
+\end{enumerate}
 
-\begin{description}
-\item[\textbf{(L1)}] \textbf{The formalism selects no unique resolution.}
-Definition~\ref{def:descriptors} does not
-privilege any decomposition, and Theorem~\ref{thm:monotonicity}(vi) shows $\kcancel$ spans $[0,1)$
-over decompositions of a fixed net; hence no decomposition-independent value of $\kcancel$ is
-established here. This is a statement about the formalism, not about physics: the gauge-factor
-split is unusually natural, since the gauge group is a direct product and each factor contributes a
-separately gauge-invariant operator, and it remains entirely possible that a physical argument
-privileges one resolution. We claim only that the present framework supplies no such argument, and
-that Section~\ref{sec:level2} exhibits a competing split drawn from the source paper itself.
-\item[\textbf{(L2)}] \textbf{The descriptors are truncation-bound.} At higher order the decomposition into
-independent single-gauge-factor channels ceases to be closed and canonical
-(\citealp{MachacekVaughn1983,Mihaila2012}), because mixed-coupling terms require either additional
-interaction channels indexed by pairs of factors or a convention for assigning them to one factor.
-Either route is itself a resolution choice, and by Theorem~\ref{thm:monotonicity} introducing
-interaction channels of either sign can only leave $\kcancel$ unchanged or raise it.
-\item[\textbf{(L3)}] \textbf{The descriptors are scale-bound.} Two orders of magnitude separate the Planck and
-electroweak values (Table~\ref{tab:scale}).
-\item[\textbf{(L4)}] \textbf{The channel set is model-bound.} Under the emergent-Higgs hypothesis of
-\citet{TurokBoyle2023}, no scalar channels appear at this order; see Remark~\ref{rem:higgs-doublet}
-for exactly what that costs relative to the textbook Standard Model beta functions. That is an
-assumption of their proposal, not a fact about the Standard Model, and relaxing it adds channels
-and changes $\gross$ and $\kcancel$.
-\item[\textbf{(L5)}] \textbf{The marginal-blindness proposition is near-trivial.} See Remark~\ref{rem:trivial}. The
-framework's contribution is vocabulary and bookkeeping, applied to a specific physical coefficient,
-not a theorem.
-\item[\textbf{(L6)}] \textbf{The complementarity analogy is weaker than in the companion construction.} See
-Caution~\ref{caut:complementarity}: the pair is nested rather than complementary, and
-magnitude/log-derivative pairs are generic.
-\item[\textbf{(L7)}] \textbf{Non-identifiability here is a statement about this diagnostic, not
-about physical consistency.} That the amplitude
-and tilt cannot jointly recover the signed channel decomposition, gross magnitude, or sign of
-$c_\beta$ does not indicate any inconsistency in the Turok--Boyle construction; it indicates that
-those two particular observables, as defined, are many-to-one functions of the underlying sum.
-Whether some other observable resolves more of the decomposition is a separate, open question this
-note does not address.
-\item[\textbf{(L8)}] \textbf{Algebraic witnesses are not alternative physical realizations.} The two-component
-construction of Theorem~\ref{thm:monotonicity}(vi), the global sign flip of
-Remark~\ref{rem:logical-independence}, and the coupling-space witnesses of
-Remark~\ref{rem:functional-independence} are constructed to prove mathematical statements about the
-descriptors and the observation map. None of them describes an alternative Standard Model state,
-and none should be read as such. Section~\ref{sec:level2}'s gauge-boson/matter refinement is the
-one physically motivated comparison in this note.
-\item[\textbf{(L9)}] \textbf{The underlying mechanism is contested in the refereed literature.} \citet{ClineHell2026}
-identify pathologies in the dimension-zero scalar field construction that the Turok--Boyle
-trace-anomaly analysis depends on. This note takes no position on that critique and does not need
-to: the diagnostic below concerns what two stated observables reveal about a decomposition,
-independently of whether the mechanism producing that decomposition survives further scrutiny.
-\item[\textbf{(L10)}] \textbf{This note assesses no physics.} It records a coordinate reading of an external result
-whose own status is contested and, in the tilt sector, explicitly provisional by its authors' own
-account.
-\end{description}
+On the positive-net branch $x=m+y+z>z$, so the strong contribution is not
+even the largest absolute channel. This branch cannot satisfy ordinary
+strong-channel dominance. On either ray arbitrarily large $t$ makes $x,y$
+large relative to fixed $z$, destroys perturbativity eventually, and removes
+any justification for ignoring those channels in a tilt calculation.
+Cancellation between large $x$ and $y$ does not justify discarding their
+running. No validated error threshold on the strong-channel approximation
+is supplied by the source. The theorem can be restricted to any physically
+justified subset, but its sharpness and upper range must then be rechecked.
+
+\paragraph{Resolution, scale and order.}
+The formalism selects no canonical refinement, although the beta split is
+motivated. With nonzero net, arbitrary resolutions permit $[0,1)$; this does
+not erase constraints within the two fixed resolutions analyzed here.
+Changing the physical scale also changes the diagnostic. As an illustrative
+calculation only, inserting $\alpha_Y=(1/128)/(1-0.231)$,
+$\alpha_2=(1/128)/0.231$, $\alpha_3=0.1184$ into the same leading expression
+gives Level 1 cancellation about $0.00206$, versus $0.19748$ at the nominal
+Planck inputs. This is not a controlled low-temperature thermal calculation.
+Mixed higher-order interactions change both the channel set and generally
+the net; no refinement monotonicity across orders is implied. The omitted
+scalar sector and possible ultraviolet matching remain physical limitations.
+
+\paragraph{Novelty and provenance.}
+The thermal factorization is implicit in established perturbation theory;
+the descriptor is classical total variation/summation conditioning; the
+optimization is the endpoint solution of two one-dimensional linear problems.
+The application provides a sharp identified set where the earlier note gave
+only non-identification. No exact matching calculation for this observation
+map was found in the sources reviewed, but absence from that search is not
+evidence of priority. The strongest defensible contribution is a reproducible,
+coefficient-specific diagnostic and correction, not a general new mathematical
+method or physical prediction.
 
 \section{Conclusion}
-\label{sec:conclusion}
+The observations in the adopted map do not reconstruct the signed channels,
+but they do fix sharp bounds on their cancellation at a specified resolution.
+The complete fibre shows exactly why: each sign branch has one invisible
+direction, while nonnegativity forces an endpoint. At Level 2 the lower
+envelope switches branch at $z/m=6/11$ and yields the nominal bound
+$0.5475077430$, with actual value $0.6365427546$. Strictly positive
+couplings exclude the endpoint but retain the infimum. These are statements
+about the algebraic map, not evidence that all its fibres are cosmologically
+realizable. The thermal and amplitude corrections strengthen the note's
+accuracy; the physical approximation remains conditional.
 
-The trace-anomaly coefficient of \citet{TurokBoyle2023} is a signed, two-level object, ultimately
-sourced from \citet{ArnoldZhai1995} for its functional form and \citet{Buttazzo2013} for its
-numerical couplings: three gauge-factor channels, each factorizing exactly into a positive
-prefactor --- thermal in origin for $SU(3)$ on the authors' reading, algebraically defined for the
-other two (Caution~\ref{caut:algebraic}) --- and a one-loop-type $\beta$-coefficient combination
-that is itself a difference of antiscreening and screening parts, and that coincides with the
-textbook one-loop Standard Model beta function only because no fundamental Higgs doublet
-contributes (Remark~\ref{rem:higgs-doublet}). The amplitude reads the magnitude of the signed sum
-over level-1 channels, being an even function of it, and so discards both the decomposition and the
-overall sign. Under the heuristic assumptions of \citet{TurokBoyle2023}, the tilt reads the
-combination $b_3\alpha_3$ from one level-2 factor of one level-1 channel, independent of that
-channel's positive prefactor and of the subdominant channels. Neither resolves the decomposition,
-and their blindnesses are of different kinds.
-
-The descriptors that quantify what is unresolved are classical, not new: $\net$ and $\gross$ are
-the Jordan-decomposition total signed and total variation masses of a discrete signed measure
-\citep{Bogachev2007}, and $\kcancel$ is an exact, bounded reparameterization of the condition number
-of a sum \citep{Higham1993} (Proposition~\ref{prop:condition-number}). They are honest bookkeeping
-but not invariants. Only the net is fixed once scale and truncation are fixed; the gross magnitude
-and the cancellation index additionally require a stated decomposition, are monotone non-decreasing
-under refinement, and range over all of $[0,1)$. Concretely, the value $\kcancel \approx 0.20$ at
-the gauge-factor resolution becomes $0.64$ under the gauge-boson/matter refinement that
-\citet{TurokBoyle2023} itself displays, and $0.002$ at the electroweak scale. The first version of
-this note reported $0.20$ as though it characterized the Standard Model gauge sector; it does not,
-and that claim is withdrawn.
-
-What remains is worth stating precisely, and is all that is claimed. A net-only observable is
-invariant under the entire refinement hierarchy of a signed decomposition, and therefore blind to
-arbitrarily deep sign structure, provided that structure is reached by algebraic witnesses rather
-than physically motivated refinements; $\kcancel$ is a monotone coordinate on that hierarchy, in
-exact correspondence with the classical summation condition number, rather than a property of the
-system; and the gap between the two physically meaningful resolutions available here --- gauge
-factors and gauge-boson/matter, $0.20$ to $0.64$ --- measures how much sign structure a chosen
-labelling conceals. The contribution is the systematic application of this classical vocabulary,
-and the resulting identifiability audit, to one specific cosmological coefficient whose combination
-of decomposition-, scale-, and truncation-dependence had not previously been examined this way. It
-is not new mathematics, it is not new physics, and it is not a result about the Standard Model or
-about the validity of the Turok--Boyle construction, which remains contested
-(\citealp{ClineHell2026}; Limitation~L9).
-
-\paragraph{Acknowledgments.} AI assistance was used for algebra checking, computation, figure
-generation, manuscript drafting, literature and provenance organization, and adversarial review of
-earlier drafts, including this revision. The invariance audit of Section~\ref{sec:audit}, the
-alternative decomposition of Section~\ref{sec:level2}, the tier reassignment discussed in
-Section~\ref{sec:tiers}, the correction of Caution~\ref{caut:sign-correction}, the condition-number
-identification of Proposition~\ref{prop:condition-number}, and the explicit sourcing to
-\citet{ArnoldZhai1995} and \citet{Buttazzo2013} all arose through AI-assisted review and a
-subsequent, independently conducted literature and reproducibility audit of the accompanying
-repository. No AI system is an author. All conceptual choices, claims retained, and final
-responsibility for the work belong to the author.
+\paragraph{Acknowledgments.}
+AI assistance was used for algebra checking, exact computation, literature
+and provenance organization, drafting, figure generation, and independent
+adversarial review, including this fourth revision. Separate first-pass
+reviews checked thermal conventions and the fibre optimization; a further
+review challenged the revised claims. No AI system is an author. Elias
+De Jes\'us retains responsibility for conceptual choices and all claims.
 
 \appendix
-\section{Reproducibility}
+\section{Reproducibility and exact certificates}
 \label{sec:reproducibility}
-
-All numbers in this note follow from \eqref{eq:cbeta} and the couplings of Table~\ref{tab:scale}.
-A reference implementation accompanies this manuscript at
-\href{https://github.com/innerlightr-wq/signed-context-decomposition-cosmology}{github.com/innerlightr-wq/signed-context-decomposition-cosmology}. The canonical
-module is the single top-level file \texttt{signedctx.py}; an earlier layout also carried a second,
-superseded copy under \texttt{src/}, which the test harness imported by mistake under \texttt{pytest}
-while the canonical module ran interactively --- this has been corrected, the duplicate removed,
-and a regression test now guards against it recurring (see the repository's
-\texttt{docs/CODE\_ARCHITECTURE.md}). No mathematics, physics input, or published number changed as
-a result of that correction.
-
+The source, compiled PDF, implementation, tests and independent verifier are
+in \href{https://github.com/innerlightr-wq/signed-context-decomposition-cosmology}{the accompanying repository}.
+The sole production module is \texttt{signedctx.py}; an old duplicate under
+\texttt{src/} was removed in the third revision. Existing APIs are retained
+where practical. A separate standard-library script imports no production
+code and verifies the rational identities, branch bounds, inverse fibres,
+edge cases and rounding-box certificates. Finite tests supplement, not
+replace, the universal proofs above.
 \begingroup\small
 \begin{verbatim}
-git clone \
-    https://github.com/innerlightr-wq/signed-context-decomposition-cosmology.git
-cd signed-context-decomposition-cosmology
-pip install -r requirements.txt   # numpy, pytest
-
-python signedctx.py               # self-check against this note's tables
-python signedctx.py --levels      # both resolutions side by side
-pytest -q                         # 62 tests, canonical module only
+python -m pip install -r requirements.txt
+python -m pytest -q
+python signedctx.py --validate
+python examples/04_sharp_bounds.py
+python verification/verify_exact.py
+python verification/verify_thermal.py
+# Optional reproducible figures:
+python -m pip install -r requirements-figures.txt
+python verification/make_figures.py
+cd paper
+latexmk -pdf -interaction=nonstopmode -halt-on-error \
+  signed_context_trace_anomaly.tex
 \end{verbatim}
 \endgroup
+The exact verifier prints fractions and decimal approximations. Its reference
+output is \texttt{exact-results.json} in the \texttt{verification/} directory.
+The audit report records the original commit, source versions, counterexamples,
+validation results and limits. A fully converged build is required for
+bibliography, references and table of contents; a single LaTeX pass is insufficient.
 
-\paragraph{What is exact algebra versus what is numerical.} The identities
-\eqref{eq:descriptors}--\eqref{eq:condition-number}, the monotonicity theorem
-(Theorem~\ref{thm:monotonicity}), and the sign attribution of Corollary~\ref{cor:signs} are proved
-in this note and additionally checked symbolically/numerically by the module's self-check. The
-entries of Tables~\ref{tab:levels} and~\ref{tab:scale} are floating-point evaluations of exact
-rational coefficients at the quoted couplings and are exact to the precision shown; the module
-reports them to full double precision. Example output:
-\begingroup\small
-\begin{verbatim}
-level 1: net=-3.081767e-03  gross=3.840143e-03  kappa=0.197482
-level 2: net=-3.081767e-03  gross=8.478969e-03  kappa=0.636543
-\end{verbatim}
-\endgroup
-The $SU(3)$ share of $|\net|$ is $94.7\%$, consistent with the $95\%$ quoted by
-\citet{TurokBoyle2023}.
-
-\paragraph{Theorem~\ref{thm:monotonicity}(vi), a second witness.} Remark~\ref{rem:threshold}
-illustrates unbounded growth of $\kcancel$ by splitting the strong channel itself. An independent
-witness, using the same three level-1 values $c_1,c_2,c_3$ of Table~\ref{tab:levels} with an
-\emph{injected}, unrelated canceling pair $(+X,-X)$ adjoined to the family (a refinement of the
-zero vector, not of any existing channel), gives the same qualitative growth:
-\begingroup\small
-\begin{verbatim}
-X=1e-3: kappa([c1,c2,c3,+X,-X]) = 0.4723
-X=1e-2: kappa([c1,c2,c3,+X,-X]) = 0.8707
-X=1e-1: kappa([c1,c2,c3,+X,-X]) = 0.9849
-\end{verbatim}
-\endgroup
-independent of how the pair is attributed to a channel, confirming Theorem~\ref{thm:monotonicity}(vi)
-by a second, structurally different construction. As with every construction in that theorem
-(Remark~\ref{rem:witness}), this is an algebraic witness, not a physical decomposition.
-
-\paragraph{What is exploratory and not part of any claim in this note.} The repository's third
-example script runs an illustrative ensemble diagnostic over four \emph{hypothetical} gauge-sector
-completions, to show what an ensemble test of Limitation~(L1) would look like. It certifies
-nothing --- a single physical system cannot populate such an ensemble --- and no number from it
-appears in this manuscript.
-
+For continuity with earlier versions, the unrelated canceling-pair witness
+$[c_Y,c_2,c_3,+X,-X]$ gives $\kappa=0.4723,0.8707,0.9849$ for
+$X=10^{-3},10^{-2},10^{-1}$, respectively. This is a refinement only after
+adjoining a zero parent to which the pair is assigned. Gross grows without
+bound and the index tends to 1; the index itself is bounded. The ensemble
+example remains exploratory and certifies no physical population or theorem.
+\setlength{\bibsep}{4pt}
 \bibliographystyle{plainnat}
 \bibliography{references}
-
 \end{document}

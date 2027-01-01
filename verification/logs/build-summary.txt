@@ -1,0 +1,3 @@
+latexmk converged; 12 pages.
+No undefined references/citations; no overfull/underfull boxes or LaTeX warnings in final log.
+All pages rendered; formula, figure and bibliography pages visually inspected.
