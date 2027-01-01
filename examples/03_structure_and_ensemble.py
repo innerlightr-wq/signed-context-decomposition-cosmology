@@ -22,7 +22,7 @@ from signedctx import analyze, classify_structure, ensemble  # noqa: E402
 positive = [0.5, 0.3, 0.2]
 signed = [0.5, -0.3, 0.2]
 
-for label, values in (("all positive", positive), ("mixed sign", signed)):
+for label, values in (("all positive", positive), ("mixed sign", signed), ("all zero", [0, 0])):
     print(f"{label:>13s} -> {classify_structure(values)}")
 print()
 

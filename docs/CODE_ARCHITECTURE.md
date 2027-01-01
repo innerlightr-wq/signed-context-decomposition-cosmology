@@ -1,85 +1,48 @@
-# Code architecture
+# Code architecture — fourth revision
 
-**Canonical implementation:** `signedctx.py`, at the repository root. There is exactly one.
+`signedctx.py` at the root is the only production implementation. Tests import that module; a regression guard checks its path. Python 3.10+ and NumPy are required for production; pytest is a test dependency. Commands in the root README are run **from the repository root**. Examples locate that root explicitly when invoked by file path.
 
-**Public import:** `import signedctx` — the same statement for users, tests, examples and the
-README. No installation step is required; NumPy is the only runtime dependency.
+The September account of the removed `src/signedctx.py` duplicate is preserved verbatim in [history](history/2026-09/CODE_ARCHITECTURE.md). Its test counts and output comparisons describe that snapshot, not the current code.
 
-| context | how it imports | resolves to |
-|---|---|---|
-| a user, from the repository root | `import signedctx` | `signedctx.py` |
-| `pytest` (any working directory) | `import signedctx` | `signedctx.py` |
-| `examples/*.py` | one-line insert of the repository root onto `sys.path` | `signedctx.py` |
-| `python signedctx.py` | runs the module's own `--validate` self-check | `signedctx.py` |
+## API
 
-`conftest.py` at the repository root exists **only** so that the import does not depend on the
-current working directory: pytest prepends the directory containing the topmost `conftest.py` to
-`sys.path`. It contains no code. Without it, `pytest` succeeds from the repository root (because
-`python -m pytest` happens to put the working directory on the path) and fails with
-`ModuleNotFoundError` from anywhere else — exactly the kind of accidental path dependence this
-layout is meant to remove.
+Existing floating APIs remain: `analyze`, `net_gross_kappa`, `sign_masses`, `classify_structure`, `refine`, `coarsen`, `refinement_report`, `kappa_span`, `realize_kappa`, `decomposition_blindness`, `sign_blindness`, `level1`, `level2`, `positive_factors`, `beta_coefficient`, `tilt`, `ensemble`, and `validate`.
 
-The examples insert the repository root because `python examples/01_trace_anomaly.py` puts
-`examples/` on `sys.path`, not the root, and the filenames begin with digits so they cannot be run
-as `-m` modules. That single line is a script idiom, not a workaround for a packaging problem.
+Floating diagnostics are numerical evaluations, not exact proofs. Undefined cancellation is `nan`; a comparison of undefined indices is reported as `None`, rather than a failed inequality. `refinement_report` distinguishes gross equality from index equality at zero net, and validates supplied parent/child grouping. Relative refinement tolerances scale to the actual masses, including tiny nonzero inputs. Empty coarsening groups and mismatched labels are rejected. The all-zero vector cannot be normalized to a positive simplex.
 
-## Why a second implementation was removed
+The following APIs return exact `Fraction` values where applicable:
 
-Until this change the repository shipped **two** implementations:
+| Function | Purpose |
+|---|---|
+| `group_factor(d_A,C_A,S_F)` | `d_A(2C_A+5S_F)/144`, from invariants, including zero beta |
+| `group_beta(C_A,S_F)` | `(11C_A−4S_F)/3` |
+| `channel_coefficient(d_A,C_A,S_F)` | coefficient of `alpha²`, namely `−P*b` |
+| `exact_descriptors(values)` | dict with values, net, gross, kappa; `None` at zero gross |
+| `exact_reference()` | nominal decimal-rational couplings and both level descriptor dictionaries |
+| `gross_levels(x,y,z)` | pair `(G1,G2)` for nonnegative magnitudes |
+| `fiber_point(m,z,sigma=1,t=0)` | branch point with nonnegative endpoint displacement `t` |
+| `fiber_bounds(m,z,level=2,strict_positive=False)` | exact sharp branch/global endpoints and attainment flags |
 
-* `signedctx.py` (root) — the version accompanying the current manuscript, with the full API:
-  `level1`, `level2`, `refine`, `coarsen`, `refinement_report`, `kappa_span`, `realize_kappa`,
-  `sign_blindness`, `tilt`, `beta_coefficient`, `positive_factors`, `validate`;
-* `src/signedctx.py` — an older version for the **superseded** manuscript, which had none of those.
+The new floating function `amplitude(c_beta=None,N_eff=106.25,scale='planck')` uses the corrected `1125/[7(2*pi)^4]` numerator. It is the unextrapolated source relation, not the pivot prediction. `N_eff` must be positive and finite.
 
-`tests/conftest.py` prepended `src/` to `sys.path`, and all three examples did the same. So the
-identical statement `import signedctx` resolved to **different files** depending on context: the
-modern module interactively, the stale one under `pytest`. The suite reported 44 passing tests
-while never executing the code the README documents.
+Decimal floats passed to exact helpers are interpreted through their printed decimal strings. For unambiguous exact work pass `Fraction`, integers, or decimal strings. This does not recover lost precision from earlier floating arithmetic.
 
-The two were compared function by function before removal. Findings:
+`TB_GROUP` retains its `(C_A,S_F)` pairs; `TB_DIM` adds adjoint dimensions. `TB_COEF` remains an independently tabulated reference, not the source of the new factor. The production levels compute from invariants; a mutation test proves changing the reference coefficient table does not silently change the calculation.
 
-* every name unique to `src/` was a **rename** of a canonical function — `decompose` → `analyze`,
-  `positive_negative_masses` → `sign_masses`, `amplitude_blindness` →
-  `decomposition_blindness`/`sign_blindness`, `ensemble_kappa_statistics` → `ensemble`,
-  `validate_against_paper` → `validate`, `ZERO_GROSS_TOLERANCE` → `EPS`, and the
-  `POSITIVE_SIMPLEX`/`SIGNED_L1`/`STRUCTURE_NOTES` tokens → prose returned by
-  `classify_structure`. **No functionality existed only in `src/`.**
-* the one substantive shared function, `net_gross_kappa`, returned **identical** values on every
-  probe, including the documented `gross = 0 → nan` edge case;
-* `src/` stored the channel values as hard-coded 2–3 significant-figure **roundings**
-  (`[+0.00038, -0.00054, -0.00292]`, `paper_kappa = 0.2`), whereas the canonical module derives
-  them from the exact coefficients and couplings. That accounts for a 0.22% relative difference in
-  `kappa` (0.1979 vs 0.19748234) — a difference in **input precision, not in algebra**. The stale
-  test asserted `kappa ≈ 0.2` with `abs=5e-3`, a tolerance too loose to notice.
+## Fibre conventions and edge cases
 
-So no mathematics, no physics and no published number changed when `src/signedctx.py` was deleted.
-The self-check output of `python signedctx.py` is byte-identical before and after.
+**Parameter translation:** the paper uses `t_paper=y>=ell_sigma`, where `ell_sigma=max(0,−z−sigma*m)`. The API uses **endpoint offset** `t_API>=0`: `y=ell_sigma+t_API`. These describe the same ray. Strict positivity of all three couplings requires `z>0` and `t_API>0`.
 
-## Running everything
+`fiber_bounds` includes `branch_extremizers`, `branch_gross_min`, `branch_kappa_min` (the endpoint value, `None` if that endpoint is the undefined origin), `branch_kappa_inf` (the infimum on the domain where cancellation is defined), global bounds and attainment flags. At `m=z=0`, gross attains 0 at the origin, but the index is undefined there; at every nonzero point it equals 1. Thus `gross_min=0` and `kappa_min=1` refer to different domains, explicitly flagged by `contains_undefined_origin`. The two signs coincide at zero net.
 
-```bash
-pip install -r requirements.txt     # numpy (runtime), pytest (tests)
+At positive net magnitude, upper index bound 1 is always a supremum, not a maximum. Nonnegative couplings attain lower endpoints. Strictly positive couplings exclude them; `strict_positive=True` rejects `z=0` because the fibre is then empty. Bounds on a physically restricted subset require additional constraints not silently imposed by this API.
 
-python signedctx.py                 # self-check against the reference table
-python signedctx.py --levels        # both resolutions side by side
-pytest -q                           # the test suite
+## Independent verification
 
-python examples/01_trace_anomaly.py
-python examples/02_marginal_blindness.py
-python examples/03_structure_and_ensemble.py
-```
+- `verification/verify_exact.py`: standard-library rational derivation checks, 2,250 rational fibre points, inverse formulas, sign switch, counterexamples and eight rounding-box corners. It imports no production code.
+- `verification/verify_thermal.py`: exact source-polynomial identity, RG/logarithmic coefficient agreement, Weyl counting, zero-beta and normalization controls, including 1,053 additional group-input checks. It does not certify the underlying thermal field theory.
+- `verification/verify_manuscript_numbers.py`: independent rational table and outward-rounding checks, plus supplementary floating amplitude calculation.
+- `tests/test_fourth_revision.py`: independently specified coefficients, rational grids, boundary and strict-positivity cases, invisibility, extremizers, corrected amplitude, invalid groupings and zero-net regressions.
+- `verification/make_figures.py`: optional Matplotlib generator using decimal-rational inputs; no production import. Figures are explanatory, not proof certificates.
 
-All of these work from any working directory.
-
-## What the tests cover
-
-`tests/test_signedctx.py` exercises the canonical module directly, including a guard
-(`test_the_imported_module_is_the_repository_root_module`) that fails if a second implementation
-ever shadows it again. Coverage includes the `net`/`gross`/`kappa` identities and the
-`2 min(P,N)/(P+N)` form; the edge cases (all-positive, all-negative, exact cancellation, zero
-vector → `nan`, one channel, two channels, near cancellation); `refine`/`coarsen` and the three
-refinement properties on exact rational examples; `kappa_span`; `realize_kappa` across five targets
-and three nets; `level1`/`level2` against the reference table with net preserved between levels;
-`beta_coefficient` against the group data; `positive_factors`; `tilt`; both blindnesses; and the
-module's own `validate()`.
+See [audit and reproduction log](FOURTH_REVISION_AUDIT.md) for actual results. Analytical proofs in the manuscript establish universal claims; neither test counts nor a sampled grid replace them.

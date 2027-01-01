@@ -1,0 +1,26 @@
+{
+  "group_checks": [
+    {
+      "group": "U1",
+      "P": "25/144",
+      "b": "-20/3",
+      "coefficient": "125/108"
+    },
+    {
+      "group": "SU2",
+      "P": "19/48",
+      "b": "10/3",
+      "coefficient": "-95/72"
+    },
+    {
+      "group": "SU3",
+      "P": "7/6",
+      "b": "7",
+      "coefficient": "-49/6"
+    }
+  ],
+  "polynomial_identity": "passed",
+  "additional_group_checks": 1053,
+  "Weyl_counts": "passed",
+  "amplitude_correction": "375/253"
+}

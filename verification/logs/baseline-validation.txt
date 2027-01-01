@@ -1,0 +1,64 @@
+=== VALIDATION against the revised note (Turok-Boyle, arXiv:2302.00344) ===
+
+[1] Level 1 -- three gauge factors, from Eq. (4)
+    net   = -3.081767e-03  ref -3.081767e-03  OK   (TB quote -0.0031)
+    gross = 3.840123e-03  ref 3.840123e-03  OK
+    kappa = 0.19748234    ref 0.19748234       OK
+
+[2] kappa identity  1-|net|/gross == 2*min(P,N)/gross
+    0.197482336208 vs 0.197482336208   OK
+    (kappa is carried entirely by the single positive channel: 2*c_U(1)/gross = 0.197482)
+
+[3] Positive-factor / beta-coefficient decomposition (ALGEBRAIC)
+    U(1)_Y    b_a = -6.6667   P_a = 0.173611   ref 0.173611  OK   P_a>0: OK
+    SU(2)_L   b_a = +3.3333   P_a = 0.395833   ref 0.395833  OK   P_a>0: OK
+    SU(3)_c   b_a = +7.0000   P_a = 1.166667   ref 1.166667  OK   P_a>0: OK
+    NOTE: thermal reading of P_a is sourced for SU(3) only (TB Sec. VI).
+
+[4] Level 2 -- gauge-boson / matter refinement
+    net   = -3.081767e-03  (unchanged: OK)
+    gross = 8.479035e-03  ref 8.479035e-03  OK
+    kappa = 0.63654275    ref 0.63654275       OK
+
+[5] Monotonicity (Thm 6.2 i-iii) on the level1 -> level2 step
+    net invariant        : True
+    gross non-decreasing : True  (3.8401e-03 -> 8.4790e-03)
+    kappa non-decreasing : True  (0.1975 -> 0.6365)
+    sign-homogeneous?    : False   equality holds? False   consistent: True
+
+[6] Thm 6.2(vi): refine c_r = (c_r + X, -X); threshold X > max(0,-c_r)
+    X=0.001    crosses=False kappa=0.197482  unchanged=True
+    X=0.01     crosses=True  kappa=0.828845  unchanged=False
+    X=1        crosses=True  kappa=0.998458  unchanged=False
+    X=1000     crosses=True  kappa=0.999998  unchanged=False
+
+[7] kappa carries no decomposition-free information
+    target 0.00 -> realized 0.000000, net -3.081767e-03 OK
+    target 0.25 -> realized 0.250000, net -3.081767e-03 OK
+    target 0.50 -> realized 0.500000, net -3.081767e-03 OK
+    target 0.90 -> realized 0.900000, net -3.081767e-03 OK
+
+[8] Two independent blindnesses of the amplitude (P_R ~ net^2)
+    decomposition: identical=True across kappa 0.1975 vs 0.0000
+    sign         : identical=True for net -3.0818e-03 vs +3.0818e-03
+    kappa itself is also flip-invariant: True
+    (an ODD observable would resolve the sign: True)
+
+[9] Structural guard
+    signed L1 (NOT a Fisher simplex; resolver theorem does NOT apply -- use net/gross/kappa and read blindness algebraically)
+
+[10] Scale dependence (level 1)
+    planck       net=-3.0818e-03  kappa=0.197482
+    electroweak  net=-1.1587e-01  kappa=0.002058
+    ratio kappa(planck)/kappa(electroweak) = 96.0
+
+[11] Edge cases
+    net == 0  -> kappa = 1.0 (total cancellation; kappa == 1, not < 1)
+    gross == 0 -> kappa = nan (undefined)
+    zeros are sign-homogeneous: True
+
+[12] Tier 2 (heuristic, TB's own caveat): tilt
+    n_s - 1 = -b_3*alpha_3/pi = -0.042112   (TB quote -0.042, n_s = 0.9579)
+    reads the COMBINATION b_3*alpha_3 = 0.1323, not b_3 alone
+
+All assertions passed.

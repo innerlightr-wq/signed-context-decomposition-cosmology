@@ -1,0 +1,210 @@
+........................................................................ [ 81%]
+................                                                         [100%]
+88 passed in 0.48s
+=== VALIDATION against the revised note (Turok-Boyle, arXiv:2302.00344) ===
+
+[1] Level 1 -- three gauge factors, from Eq. (4)
+    net   = -3.081767e-03  ref -3.081767e-03  OK   (TB quote -0.0031)
+    gross = 3.840123e-03  ref 3.840123e-03  OK
+    kappa = 0.19748234    ref 0.19748234       OK
+
+[2] kappa identity  1-|net|/gross == 2*min(P,N)/gross
+    0.197482336208 vs 0.197482336208   OK
+    (kappa is carried entirely by the single positive channel: 2*c_U(1)/gross = 0.197482)
+
+[3] Positive-factor / beta-coefficient decomposition (ALGEBRAIC)
+    U(1)_Y    b_a = -6.6667   P_a = 0.173611   ref 0.173611  OK   P_a>0: OK
+    SU(2)_L   b_a = +3.3333   P_a = 0.395833   ref 0.395833  OK   P_a>0: OK
+    SU(3)_c   b_a = +7.0000   P_a = 1.166667   ref 1.166667  OK   P_a>0: OK
+    P_a follows from group invariants; no separate gauge expectation values are assigned.
+
+[4] Level 2 -- beta-coefficient refinement
+    net   = -3.081767e-03  (unchanged: OK)
+    gross = 8.479035e-03  ref 8.479035e-03  OK
+    kappa = 0.63654275    ref 0.63654275       OK
+
+[5] Corrected refinement monotonicity on the level1 -> level2 step
+    net invariant        : True
+    gross non-decreasing : True  (3.8401e-03 -> 8.4790e-03)
+    kappa non-decreasing : True  (0.1975 -> 0.6365)
+    sign-homogeneous?    : False   equality holds? False   consistent: True
+
+[6] Constructive refinement: c_r = (c_r + X, -X); threshold X > max(0,-c_r)
+    X=0.001    crosses=False kappa=0.197482  unchanged=True
+    X=0.01     crosses=True  kappa=0.828845  unchanged=False
+    X=1        crosses=True  kappa=0.998458  unchanged=False
+    X=1000     crosses=True  kappa=0.999998  unchanged=False
+
+[7] kappa carries no decomposition-free information
+    target 0.00 -> realized 0.000000, net -3.081767e-03 OK
+    target 0.25 -> realized 0.250000, net -3.081767e-03 OK
+    target 0.50 -> realized 0.500000, net -3.081767e-03 OK
+    target 0.90 -> realized 0.900000, net -3.081767e-03 OK
+
+[8] Two independent blindnesses of the amplitude (P_R ~ net^2)
+    decomposition: identical=True across kappa 0.1975 vs 0.0000
+    sign         : identical=True for net -3.0818e-03 vs +3.0818e-03
+    kappa itself is also flip-invariant: True
+    (an ODD observable would resolve the sign: True)
+
+[9] Structural guard
+    signed L1 (NOT a Fisher simplex; resolver theorem does NOT apply -- use net/gross/kappa and read blindness algebraically)
+
+[10] Scale dependence (level 1)
+    planck       net=-3.0818e-03  kappa=0.197482
+    electroweak  net=-1.1587e-01  kappa=0.002058
+    ratio kappa(planck)/kappa(electroweak) = 96.0
+
+[11] Edge cases
+    net == 0  -> kappa = 1.0 (total cancellation; kappa == 1, not < 1)
+    gross == 0 -> kappa = nan (undefined)
+    zeros are sign-homogeneous: True
+
+[12] Tier 2 (heuristic, TB's own caveat): tilt
+    n_s - 1 = -b_3*alpha_3/pi = -0.042112   (TB quote -0.042, n_s = 0.9579)
+    reads the COMBINATION b_3*alpha_3 = 0.1323, not b_3 alone
+
+All assertions passed.
+Level 1 -- three gauge factors
+channels (3):
+    U(1)_Y             +3.791782e-04   (+)
+    SU(2)_L            -5.437299e-04   (-)
+    SU(3)_c            -2.917215e-03   (-)
+  net      = -3.081767e-03   <- resolution-INVARIANT; |net| is what P_R reads
+  gross    = 3.840123e-03   <- resolution-relative
+  P (pos)  = 3.791782e-04   N (neg) = 3.460945e-03
+  kappa    = 0.197482      <- resolution-relative, monotone under refinement
+  dominant = SU(3)_c (0.760 of gross)
+
+Level 2 -- beta-coefficient refinement
+channels (5):
+    U(1)_Y beta screening +3.791782e-04   (+)
+    SU(2)_L beta antiscreening -1.196206e-03   (-)
+    SU(2)_L beta screening +6.524758e-04   (+)
+    SU(3)_c beta antiscreening -4.584195e-03   (-)
+    SU(3)_c beta screening +1.666980e-03   (+)
+  net      = -3.081767e-03   <- resolution-INVARIANT; |net| is what P_R reads
+  gross    = 8.479035e-03   <- resolution-relative
+  P (pos)  = 2.698634e-03   N (neg) = 5.780401e-03
+  kappa    = 0.636543      <- resolution-relative, monotone under refinement
+  dominant = SU(3)_c beta antiscreening (0.541 of gross)
+
+net is preserved by the refinement: True
+kappa rises 0.197482 -> 0.636543 (the refinement crosses signs)
+reference kappa at level 1  = 0.19748234
+
+corrected amplitude (N_eff=106.25) = 8.6751426586e-11
+exact net = -66566159/21600000000
+=== VALIDATION against the revised note (Turok-Boyle, arXiv:2302.00344) ===
+
+[1] Level 1 -- three gauge factors, from Eq. (4)
+    net   = -3.081767e-03  ref -3.081767e-03  OK   (TB quote -0.0031)
+    gross = 3.840123e-03  ref 3.840123e-03  OK
+    kappa = 0.19748234    ref 0.19748234       OK
+
+[2] kappa identity  1-|net|/gross == 2*min(P,N)/gross
+    0.197482336208 vs 0.197482336208   OK
+    (kappa is carried entirely by the single positive channel: 2*c_U(1)/gross = 0.197482)
+
+[3] Positive-factor / beta-coefficient decomposition (ALGEBRAIC)
+    U(1)_Y    b_a = -6.6667   P_a = 0.173611   ref 0.173611  OK   P_a>0: OK
+    SU(2)_L   b_a = +3.3333   P_a = 0.395833   ref 0.395833  OK   P_a>0: OK
+    SU(3)_c   b_a = +7.0000   P_a = 1.166667   ref 1.166667  OK   P_a>0: OK
+    P_a follows from group invariants; no separate gauge expectation values are assigned.
+
+[4] Level 2 -- beta-coefficient refinement
+    net   = -3.081767e-03  (unchanged: OK)
+    gross = 8.479035e-03  ref 8.479035e-03  OK
+    kappa = 0.63654275    ref 0.63654275       OK
+
+[5] Corrected refinement monotonicity on the level1 -> level2 step
+    net invariant        : True
+    gross non-decreasing : True  (3.8401e-03 -> 8.4790e-03)
+    kappa non-decreasing : True  (0.1975 -> 0.6365)
+    sign-homogeneous?    : False   equality holds? False   consistent: True
+
+[6] Constructive refinement: c_r = (c_r + X, -X); threshold X > max(0,-c_r)
+    X=0.001    crosses=False kappa=0.197482  unchanged=True
+    X=0.01     crosses=True  kappa=0.828845  unchanged=False
+    X=1        crosses=True  kappa=0.998458  unchanged=False
+    X=1000     crosses=True  kappa=0.999998  unchanged=False
+
+[7] kappa carries no decomposition-free information
+    target 0.00 -> realized 0.000000, net -3.081767e-03 OK
+    target 0.25 -> realized 0.250000, net -3.081767e-03 OK
+    target 0.50 -> realized 0.500000, net -3.081767e-03 OK
+    target 0.90 -> realized 0.900000, net -3.081767e-03 OK
+
+[8] Two independent blindnesses of the amplitude (P_R ~ net^2)
+    decomposition: identical=True across kappa 0.1975 vs 0.0000
+    sign         : identical=True for net -3.0818e-03 vs +3.0818e-03
+    kappa itself is also flip-invariant: True
+    (an ODD observable would resolve the sign: True)
+
+[9] Structural guard
+    signed L1 (NOT a Fisher simplex; resolver theorem does NOT apply -- use net/gross/kappa and read blindness algebraically)
+
+[10] Scale dependence (level 1)
+    planck       net=-3.0818e-03  kappa=0.197482
+    electroweak  net=-1.1587e-01  kappa=0.002058
+    ratio kappa(planck)/kappa(electroweak) = 96.0
+
+[11] Edge cases
+    net == 0  -> kappa = 1.0 (total cancellation; kappa == 1, not < 1)
+    gross == 0 -> kappa = nan (undefined)
+    zeros are sign-homogeneous: True
+
+[12] Tier 2 (heuristic, TB's own caveat): tilt
+    n_s - 1 = -b_3*alpha_3/pi = -0.042112   (TB quote -0.042, n_s = 0.9579)
+    reads the COMBINATION b_3*alpha_3 = 0.1323, not b_3 alone
+
+All assertions passed.
+ near-cancelling:  net = +0.1000   gross = 19.9000   kappa = 0.9950
+  single channel:  net = +0.1000   gross =  0.1000   kappa = 0.0000
+
+observable                 : O ~ net^2
+O(near-cancelling context) = 0.01
+O(same-net single channel) = 0.01
+identical                  : True
+kappa  resolved / naive    : 0.9950 / 0.0000
+
+same observable, different cancellation structure: not distinguishable
+
+even observable is also sign-blind : True
+kappa invariant under a sign flip  : True
+an ODD observable resolves the sign: True
+ all positive -> positive simplex (resolver Fisher theorem APPLIES after normalization)
+   mixed sign -> signed L1 (NOT a Fisher simplex; resolver theorem does NOT apply -- use net/gross/kappa and read blindness algebraically)
+     all zero -> zero context (normalization and kappa undefined)
+
+         n = 4
+kappa_mean = 0.208925
+ kappa_std = 0.02783
+  kappa_cv = 0.133205
+
+spread across theories at fixed resolution; says nothing about resolution dependence, settled by the corrected refinement theorem
+Planck benchmark m=66566159/21600000000, z=583443/200000000, z/m=63011844/66566159
+Level 1: minimum gross=66566159/21600000000; minimum kappa=0.00000000; benchmark kappa=0.19748234
+Level 2: minimum gross=147110051/21600000000; minimum kappa=0.54750774; benchmark kappa=0.63654275
+Level 2 minimizing branch switches at z/m=6/11:
+  z/m=1/2: minimizing branches=(1,); endpoint kappas={1: Fraction(11, 18), -1: Fraction(62, 97)}
+  z/m=6/11: minimizing branches=(1, -1); endpoint kappas={1: Fraction(12, 19), -1: Fraction(12, 19)}
+  z/m=3/5: minimizing branches=(-1,); endpoint kappas={1: Fraction(66, 101), -1: Fraction(288, 463)}
+API t is displacement from the endpoint; manuscript t denotes y itself.
+The invisible direction (x,y)->(x+t,y+t) preserves amplitude and fixed z:
+  t=0: (x,y,z)=(Fraction(0, 1), Fraction(5, 11), Fraction(6, 11)); kappa_2=0.63157895
+  t=1: (x,y,z)=(Fraction(1, 1), Fraction(16, 11), Fraction(6, 11)); kappa_2=0.85943775
+  t=10: (x,y,z)=(Fraction(10, 1), Fraction(115, 11), Fraction(6, 11)); kappa_2=0.97859327
+  t=1000: (x,y,z)=(Fraction(1000, 1), Fraction(11005, 11), Fraction(6, 11)); kappa_2=0.99977287
+For m>0, kappa approaches 1 but never attains it.
+Strictly positive couplings require z>0,t>0: lower bounds are infima.
+At m=0 every positive-gross point has kappa=1; the origin is undefined: None
+Higher perturbative order is not a refinement:
+  [2, -1]: kappa=2/3
+  [2, -1, 1]: kappa=1/2
+All exact final manuscript checks passed.
+New amplitude 8.675142658630385e-11 old amplitude 5.852829580355966e-11
+positive lower endpoint 0.7484304310651992
+verify_exact.py: exact reference certificate matches
+verify_thermal.py: exact reference certificate matches
+Full non-plotting audit passed.

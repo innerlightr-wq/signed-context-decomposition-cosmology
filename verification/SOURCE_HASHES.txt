@@ -1,0 +1,6 @@
+# Primary-source PDFs retained outside the repository; versions/URLs in docs/LITERATURE_CONTEXT.md.
+ca5054754292836af5d9b214c80506ca1e32d9e4114a1112c0f1020020c3d614  arnold-zhai-v1.pdf
+d201cda6299774ed8704be2b7b9d272f0bd1bd984afcbff1ff7daaefff10aeb8  buttazzo-v4.pdf
+5989cf2f8aa8d76581e9436e8835b1d08fec644ca3f23639378bc79e208b1a71  gynther-v2.pdf
+e014ac9637a34b76dc9cc4b8f3ccd5ca8668a6519b92f91f8d63171a7bd53a55  mihaila-v2.pdf
+1af88a7660d3dfcf8e9fd6e126029e86be12c16627931a0ec6265edfedd9b4c3  turok-boyle-v1.pdf

@@ -1,3 +1,25 @@
+# Fourth revision — January 2027
+
+Baseline repository commit: `457ecd1c387d3a72c92a59b596553b3292f2fc77` (September third revision, fetched origin/main). Dedicated branch: `revision/fourth-2027-01-01`. Earlier local main and original worktree were left unchanged.
+
+The fourth revision makes substantive corrections, superseding the older assurances below:
+
+1. Derives `P=d_A(2C_A+5S_F)/144` from thermal free energy and explicit logarithms, with conventions and no novelty claim.
+2. Proves the complete fixed-(m,z) fibre theorem, both levels' sharp ranges, branch switch6/11, extremizers, zero cases, strict-positive infima and joint-image relation.
+3. Corrects amplitude numerator759 to1125; factor375/253. Fixed-coupling cancellation values do not change.
+4. Repairs zero-net refinement equality, bounded-index language, and higher-order nonmonotonicity.
+5. Corrects hypercharge normalization, net sign reversal, full-SM/scalar distinctions, gross-number transcription and “at least a fifth”.
+6. Makes the beta-loop split and physically unvalidated fibre domains explicit; chooses the more precise title ending “Turok–Boyle Observation Map”.
+7. Reorganizes the manuscript coherently, retaining useful historical corrections, limitations, examples, author identity and AI disclosure. Replaces the bar chart with a reproducibly generated equivalent and adds the sharp envelope.
+8. Adds exact-arithmetic production APIs and independent verifiers, expands tests, repairs tiny-net refinement validation, and updates metadata/docs.
+
+No historical Zenodo deposition or DOI is changed or created. See `docs/FOURTH_REVISION_AUDIT.md` for the full audit, source versions, verification and qualifications.
+
+---
+# Historical third-revision changelog (preserved below)
+
+The following is a dated historical record. Its statements that no mathematical error was found are **not** current fourth-revision verdicts; the corrections above supersede them.
+
 # Revision changelog
 
 Baseline: `trace_anomaly_signed_context.pdf` (deposited, 2026-08-03, "second revision",

@@ -1,0 +1,3 @@
+All exact final manuscript checks passed.
+New amplitude 8.675142658630385e-11 old amplitude 5.852829580355966e-11
+positive lower endpoint 0.7484304310651992
